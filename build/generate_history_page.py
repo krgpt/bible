@@ -4,7 +4,6 @@ from __future__ import annotations
 import html
 import os
 import re
-from datetime import datetime
 
 import openpyxl
 
@@ -527,6 +526,7 @@ CSS = """
 }
 * { box-sizing: border-box; }
 html, body { margin: 0; padding: 0; }
+html { scrollbar-gutter: stable; overflow-y: scroll; }
 body {
   background: var(--bg);
   color: var(--ink);
@@ -655,7 +655,6 @@ header.page-head p { margin: 0; color: var(--muted); }
 .lb-stage { flex: 1 1 auto; display: grid; place-items: center; min-height: 0; overflow: hidden; }
 .lb-stage img { max-width: 100%; max-height: 100%; object-fit: contain; transform: scale(var(--zoom, 1)); transition: transform .12s; }
 .lb-zoom { font-variant-numeric: tabular-nums; min-width: 52px; text-align: center; font-size: .9rem; }
-footer.page-foot { margin-top: 34px; text-align: center; color: var(--muted); font-size: .85rem; }
 @media (max-width: 640px) {
   .wrap { width: min(100% - 20px, 1180px); padding-top: 18px; }
   header.page-head { padding-right: 48px; }
@@ -784,7 +783,6 @@ def build_html() -> str:
         )
         panels.append(section_card(sec_id, title, subtitle, body))
 
-    stamp = datetime.now().strftime("%Y-%m-%d")
     return f"""<!doctype html>
 <html lang="ko">
 <head>
@@ -799,7 +797,6 @@ def build_html() -> str:
 <div class="wrap">
   <header class="page-head">
     <h1>성경 역사 · 연대 자료 모음</h1>
-    <p>0-bible.xlsx의 다섯 시트와 성경 연대 자료를 한 페이지로 정리했습니다. 버튼을 눌러 원하는 주제만 펼쳐 보세요.</p>
   </header>
 
   <nav class="acc-list" aria-label="주제 선택">
@@ -807,8 +804,6 @@ def build_html() -> str:
   </nav>
 
   {''.join(panels)}
-
-  <footer class="page-foot">자료 원본: 0-bible.xlsx · 생성 {stamp}</footer>
 </div>
 
 <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="이미지 확대 보기">

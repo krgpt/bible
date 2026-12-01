@@ -5,11 +5,7 @@ import os
 OUT = os.path.join(os.path.dirname(__file__), "genealogy_data.json")
 
 data = {
-    "intro": (
-        '<p class="hint">성경의 계보는 단순한 이름 목록이 아닙니다. 수백 년씩 겹치는 수명 덕분에 '
-        '아담은 노아의 아버지 라멕을 보았고, 노아는 아브람의 출생까지 보았습니다. '
-        '아래 표는 로컬 성경 데이터(KJV·개역개정, 마소라 수치)만으로 계산한 결과입니다.</p>'
-    ),
+    "intro": "",
     "blocks": [
         {
             "title": "계산 기준과 가정",

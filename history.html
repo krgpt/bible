@@ -22,6 +22,7 @@
 }
 * { box-sizing: border-box; }
 html, body { margin: 0; padding: 0; }
+html { scrollbar-gutter: stable; overflow-y: scroll; }
 body {
   background: var(--bg);
   color: var(--ink);
@@ -150,7 +151,6 @@ header.page-head p { margin: 0; color: var(--muted); }
 .lb-stage { flex: 1 1 auto; display: grid; place-items: center; min-height: 0; overflow: hidden; }
 .lb-stage img { max-width: 100%; max-height: 100%; object-fit: contain; transform: scale(var(--zoom, 1)); transition: transform .12s; }
 .lb-zoom { font-variant-numeric: tabular-nums; min-width: 52px; text-align: center; font-size: .9rem; }
-footer.page-foot { margin-top: 34px; text-align: center; color: var(--muted); font-size: .85rem; }
 @media (max-width: 640px) {
   .wrap { width: min(100% - 20px, 1180px); padding-top: 18px; }
   header.page-head { padding-right: 48px; }
@@ -172,7 +172,6 @@ footer.page-foot { margin-top: 34px; text-align: center; color: var(--muted); fo
 <div class="wrap">
   <header class="page-head">
     <h1>성경 역사 · 연대 자료 모음</h1>
-    <p>0-bible.xlsx의 다섯 시트와 성경 연대 자료를 한 페이지로 정리했습니다. 버튼을 눌러 원하는 주제만 펼쳐 보세요.</p>
   </header>
 
   <nav class="acc-list" aria-label="주제 선택">
@@ -325,7 +324,7 @@ footer.page-foot { margin-top: 34px; text-align: center; color: var(--muted); fo
     <button class="panel-close" type="button" data-close aria-label="섹션 닫기">닫기</button>
   </div>
   <div class="panel-body">
-<p class="hint">성경의 계보는 단순한 이름 목록이 아닙니다. 수백 년씩 겹치는 수명 덕분에 아담은 노아의 아버지 라멕을 보았고, 노아는 아브람의 출생까지 보았습니다. 아래 표는 로컬 성경 데이터(KJV·개역개정, 마소라 수치)만으로 계산한 결과입니다.</p>
+
 <h3>계산 기준과 가정</h3>
 <div class="table-scroll genealogy-table"><table><thead><tr><th>항목</th><th>기준</th></tr></thead><tbody><tr><td>AM 기준</td><td>AM 0 = 창조 연도. 이 기준에서 홍수는 AM 1,656, 노아 사망은 AM 2,006.</td></tr><tr><td>본문 수치</td><td>KJV·KOR 모두 마소라 계열 수치. LXX·사마리아 오경의 다른 수치는 계산에 사용하지 않음.</td></tr><tr><td>자녀 출생 AM</td><td>아버지 출생 AM + 아버지가 그 자녀를 낳은 나이</td></tr><tr><td>조상 사망 AM</td><td>조상 출생 AM + 조상의 총 향년</td></tr><tr><td>후손이 본 나이</td><td>조상 사망 AM − 후손 출생 AM</td></tr><tr><td>본 세대 수</td><td>조상 자신은 세지 않고, 사망 전에 태어난 직계 후손 이름 세대만 셈.</td></tr><tr><td>에녹</td><td>창 5:23-24의 ‘하나님이 데려가심’을 사망/데려감 시점으로 표시.</td></tr></tbody></table></div>
 <h3>창세기 5 — 아담에서 노아까지 직계 출생 연표</h3>
@@ -373,8 +372,6 @@ footer.page-foot { margin-top: 34px; text-align: center; color: var(--muted); fo
 <div class="table-scroll genealogy-table"><table><thead><tr><th>질문</th><th>답</th></tr></thead><tbody><tr><td>아담은 라멕을 보았나?</td><td>예. 라멕 출생 AM 874, 아담 사망 AM 930 → 라멕 56세.</td></tr><tr><td>아담은 노아를 보았나?</td><td>아니오. 노아 출생 AM 1,056은 아담 사망 AM 930보다 126년 뒤.</td></tr><tr><td>노아가 본 가장 먼 세대</td><td>아브람(노아 기준 10세대). 아브람은 노아 사망 때 58세.</td></tr><tr><td>아브람 출생 AM</td><td>1,948 = 1,656(홍수) + 2(아르박삿) + 290(아르박삿→아브람)</td></tr><tr><td>노아 사망 AM</td><td>2,006 = 1,656 + 350 = 1,056 + 950</td></tr><tr><td>아브람이 노아 사망 때 본 나이</td><td>58세</td></tr><tr><td>셈 사망 AM(주 계산)</td><td>2,158 = 아르박삿 1,658 + 500</td></tr><tr><td>셈이 아브람보다 오래 살았나?</td><td>예. 주 계산에서 35년, 대안 계산에서도 33년 더 살았음.</td></tr><tr><td>KJV/KOR 수치 차이</td><td>없음. LXX·사마리아 오경은 수치가 달라 계산에 사용하지 않음.</td></tr></tbody></table></div>
   </div>
 </section>
-
-  <footer class="page-foot">자료 원본: 0-bible.xlsx · 생성 2026-12-01</footer>
 </div>
 
 <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="이미지 확대 보기">
