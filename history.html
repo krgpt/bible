@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>성경 역사 · 연대 자료 모음</title>
+<style>
+:root {
+  --bg: #f5f3ee;
+  --panel: #ffffff;
+  --ink: #1f2933;
+  --muted: #64748b;
+  --line: #e2e8f0;
+  --accent: #1d4ed8;
+  --accent-soft: #e8f0ff;
+  --north: #1e40af;
+  --south: #166534;
+  --other: #475569;
+  --shadow: 0 10px 30px rgba(15, 23, 42, .08);
+  --radius: 14px;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  line-height: 1.6;
+  font-size: 16px;
+  overflow-x: clip;
+}
+.wrap { width: min(1180px, calc(100% - 32px)); margin: 0 auto; padding: 28px 0 80px; }
+header.page-head { margin-bottom: 22px; }
+header.page-head h1 { margin: 0 0 6px; font-size: clamp(1.6rem, 4vw, 2.4rem); letter-spacing: -.02em; }
+header.page-head p { margin: 0; color: var(--muted); }
+.acc-list { display: grid; gap: 12px; }
+.acc-btn {
+  width: 100%;
+  display: flex; align-items: center; gap: 14px;
+  padding: 18px 20px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+  color: var(--ink);
+  font: inherit; font-weight: 700; font-size: 1.05rem;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(15,23,42,.04);
+  transition: border-color .18s, box-shadow .18s, transform .18s;
+}
+.acc-btn:hover { border-color: #b9c7dc; box-shadow: var(--shadow); transform: translateY(-1px); }
+.acc-btn:focus-visible { outline: 3px solid #93c5fd; outline-offset: 2px; }
+.acc-btn .num {
+  flex: 0 0 auto; width: 34px; height: 34px; border-radius: 10px;
+  display: grid; place-items: center; background: var(--accent-soft); color: var(--accent);
+  font-size: .9rem;
+}
+.acc-btn .label { flex: 1 1 auto; }
+.acc-btn .chev { flex: 0 0 auto; color: var(--muted); transition: transform .2s; }
+.acc-btn[aria-expanded="true"] { border-color: var(--accent); }
+.acc-btn[aria-expanded="true"] .chev { transform: rotate(180deg); }
+.acc-panel {
+  margin-top: 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+  box-shadow: var(--shadow);
+  animation: fade .2s ease-out;
+}
+@keyframes fade { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+.panel-head {
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 16px;
+  padding: 22px 24px 14px; border-bottom: 1px solid var(--line);
+}
+.panel-head h2 { margin: 0; font-size: 1.35rem; }
+.panel-sub { margin: 4px 0 0; color: var(--muted); font-size: .92rem; }
+.panel-close {
+  flex: 0 0 auto; border: 1px solid var(--line); background: #f8fafc; color: var(--muted);
+  border-radius: 8px; padding: 6px 12px; font: inherit; font-size: .85rem; cursor: pointer;
+}
+.panel-close:hover { color: var(--ink); background: #eef2f7; }
+.panel-body { padding: 20px 24px 28px; }
+.panel-body h3 { margin: 26px 0 10px; font-size: 1.08rem; }
+.panel-body h3:first-child { margin-top: 4px; }
+.note, .hint {
+  background: #f8fafc; border: 1px solid var(--line); border-left: 4px solid var(--accent);
+  border-radius: 8px; padding: 12px 14px; color: #475569; font-size: .92rem; margin: 0 0 16px;
+}
+.hint { border-left-color: #94a3b8; margin-top: 6px; }
+.table-caption { margin: 14px 0 6px; font-weight: 600; color: #334155; }
+.table-scroll { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 10px 0 18px; border: 1px solid var(--line); border-radius: 10px; }
+.table-scroll table { width: 100%; min-width: 620px; border-collapse: collapse; font-size: .9rem; }
+.table-scroll th, .table-scroll td { padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; text-align: left; }
+.table-scroll thead th { background: #f1f5f9; position: sticky; top: 0; font-weight: 700; white-space: nowrap; }
+.table-scroll tbody tr:last-child td { border-bottom: 0; }
+.table-scroll tbody tr:hover { background: #fafcff; }
+.kings-table td:nth-child(5) { min-width: 420px; }
+.rulers-table td:nth-child(4) { min-width: 320px; }
+.returns-table td:nth-child(2) { min-width: 260px; }
+.prophet-table td:nth-child(2) { min-width: 240px; }
+.genealogy-table table { min-width: 560px; }
+.badge {
+  display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: .78rem;
+  font-weight: 700; white-space: nowrap;
+}
+.b-north { color: var(--north); background: #e8efff; }
+.b-south { color: var(--south); background: #e7f6ec; }
+.b-other { color: var(--other); background: #eef2f7; }
+.image-grid { display: grid; gap: 20px; align-items: start; }
+.img-card { margin: 0; }
+.img-card.wide { max-width: 1100px; }
+.img-card.narrow { max-width: 760px; }
+.img-button {
+  display: block; width: 100%; padding: 0; border: 1px solid var(--line); border-radius: 12px;
+  background: #fff; overflow: hidden; cursor: zoom-in; position: relative; box-shadow: 0 4px 16px rgba(15,23,42,.06);
+}
+.img-button img { display: block; width: 100%; height: auto; }
+.zoom-hint {
+  position: absolute; right: 12px; bottom: 12px; background: rgba(15,23,42,.78); color: #fff;
+  font-size: .78rem; padding: 5px 10px; border-radius: 999px; opacity: 0; transition: opacity .18s;
+}
+.img-button:hover .zoom-hint, .img-button:focus-visible .zoom-hint { opacity: 1; }
+.img-card figcaption { margin-top: 10px; color: var(--muted); font-size: .9rem; }
+.notes { margin: 10px 0 18px; padding-left: 22px; color: #475569; }
+.notes li { margin: 6px 0; }
+.empty { color: var(--muted); font-style: italic; }
+.lightbox[hidden] { display: none; }
+.lightbox {
+  position: fixed; inset: 0; z-index: 50; background: rgba(9, 14, 24, .9);
+  display: flex; flex-direction: column; padding: 16px;
+}
+.lb-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; color: #e2e8f0; margin-bottom: 10px; }
+.lb-title { font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lb-tools { display: flex; align-items: center; gap: 6px; flex: 0 0 auto; }
+.lb-tools button {
+  border: 1px solid #475569; background: #1e293b; color: #e2e8f0; border-radius: 8px;
+  min-width: 38px; height: 34px; padding: 0 10px; font: inherit; cursor: pointer;
+}
+.lb-tools button:hover { background: #334155; }
+.lb-stage { flex: 1 1 auto; display: grid; place-items: center; min-height: 0; overflow: hidden; }
+.lb-stage img { max-width: 100%; max-height: 100%; object-fit: contain; transform: scale(var(--zoom, 1)); transition: transform .12s; }
+.lb-zoom { font-variant-numeric: tabular-nums; min-width: 52px; text-align: center; font-size: .9rem; }
+footer.page-foot { margin-top: 34px; text-align: center; color: var(--muted); font-size: .85rem; }
+@media (max-width: 640px) {
+  .wrap { width: min(100% - 20px, 1180px); padding-top: 18px; }
+  .acc-btn { padding: 14px 14px; font-size: 1rem; }
+  .acc-btn .num { width: 30px; height: 30px; }
+  .panel-head { padding: 16px 16px 12px; }
+  .panel-body { padding: 16px 14px 22px; }
+  .panel-head h2 { font-size: 1.15rem; }
+  .table-scroll table { min-width: 560px; font-size: .86rem; }
+  .lightbox { padding: 10px; }
+  .lb-bar { flex-wrap: wrap; }
+  .lb-title { width: 100%; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="page-head">
+    <h1>성경 역사 · 연대 자료 모음</h1>
+    <p>0-bible.xlsx의 다섯 시트와 성경 연대 자료를 한 페이지로 정리했습니다. 버튼을 눌러 원하는 주제만 펼쳐 보세요.</p>
+  </header>
+
+  <nav class="acc-list" aria-label="주제 선택">
+    <button class="acc-btn" id="sec-timeline-btn" type="button" data-target="sec-timeline" aria-expanded="false" aria-controls="sec-timeline">
+    <span class="num">1</span>
+    <span class="label">역사 시간 정리</span>
+    <span class="chev" aria-hidden="true">⌄</span>
+  </button><button class="acc-btn" id="sec-kings-btn" type="button" data-target="sec-kings" aria-expanded="false" aria-controls="sec-kings">
+    <span class="num">2</span>
+    <span class="label">남유다-북이스라엘의 역사</span>
+    <span class="chev" aria-hidden="true">⌄</span>
+  </button><button class="acc-btn" id="sec-gentiles-btn" type="button" data-target="sec-gentiles" aria-expanded="false" aria-controls="sec-gentiles">
+    <span class="num">3</span>
+    <span class="label">이방 나라들의 통치자들</span>
+    <span class="chev" aria-hidden="true">⌄</span>
+  </button><button class="acc-btn" id="sec-returns-btn" type="button" data-target="sec-returns" aria-expanded="false" aria-controls="sec-returns">
+    <span class="num">4</span>
+    <span class="label">1-2-3차 포로귀환 역사</span>
+    <span class="chev" aria-hidden="true">⌄</span>
+  </button><button class="acc-btn" id="sec-paul-btn" type="button" data-target="sec-paul" aria-expanded="false" aria-controls="sec-paul">
+    <span class="num">5</span>
+    <span class="label">바울선교여행</span>
+    <span class="chev" aria-hidden="true">⌄</span>
+  </button><button class="acc-btn" id="sec-genealogy-btn" type="button" data-target="sec-genealogy" aria-expanded="false" aria-controls="sec-genealogy">
+    <span class="num">6</span>
+    <span class="label">아담의 계보</span>
+    <span class="chev" aria-hidden="true">⌄</span>
+  </button>
+  </nav>
+
+  <section class="acc-panel" id="sec-timeline" hidden aria-labelledby="sec-timeline-btn">
+  <div class="panel-head">
+    <div>
+      <h2>역사 시간 정리</h2>
+      <p class="panel-sub">구약·신약 성경 연대기 원본 이미지를 읽기 쉽게 정리했습니다.</p>
+    </div>
+    <button class="panel-close" type="button" data-close aria-label="섹션 닫기">닫기</button>
+  </div>
+  <div class="panel-body">
+<div class="note">원본 이미지를 카드 형태로 정리했습니다. 이미지를 클릭하면 확대/축소 창이 열립니다.</div>
+<div class="image-grid">
+<figure class="img-card wide">
+  <button class="img-button" type="button" data-zoom-src="assets/images/old-testament-timeline.jpg" data-zoom-title="구약성경 연대기" aria-label="구약성경 연대기 확대 보기">
+    <img src="assets/images/old-testament-timeline.jpg" alt="구약성경 연대기" loading="lazy">
+    <span class="zoom-hint">클릭하여 확대</span>
+  </button>
+  <figcaption><strong>구약성경 연대기</strong><br>족장 → 노예시대 → 사사시대 → 통일왕국 → 남·북왕국 → 포로 → 귀환까지 한눈에 보는 구약 연대표</figcaption>
+</figure>
+<figure class="img-card narrow">
+  <button class="img-button" type="button" data-zoom-src="assets/images/new-testament-timeline.jpg" data-zoom-title="신약성경 연대기" aria-label="신약성경 연대기 확대 보기">
+    <img src="assets/images/new-testament-timeline.jpg" alt="신약성경 연대기" loading="lazy">
+    <span class="zoom-hint">클릭하여 확대</span>
+  </button>
+  <figcaption><strong>신약성경 연대기</strong><br>복음서·사도행전·바울 서신·일반 서신·묵시문학의 기록 시기와 배경</figcaption>
+</figure>
+</div>
+  </div>
+</section><section class="acc-panel" id="sec-kings" hidden aria-labelledby="sec-kings-btn">
+  <div class="panel-head">
+    <div>
+      <h2>남유다-북이스라엘의 역사</h2>
+      <p class="panel-sub">왕들의 통치와 선지자 활동 시점을 연대별로 연결했습니다.</p>
+    </div>
+    <button class="panel-close" type="button" data-close aria-label="섹션 닫기">닫기</button>
+  </div>
+  <div class="panel-body">
+<div class="note">
+  기호: <strong>★</strong> 선행왕 · <strong>☆</strong> 비교선행왕 · <strong>♥</strong> 살해된 왕.
+  연대는 워크북 표기(주전 기준)를 그대로 유지했습니다. 군주 간 공동 통치/섭정 기간은 겹칠 수 있습니다.
+</div>
+<h3>남유다 왕들의 역사</h3>
+<div class="table-scroll kings-table"><table><thead><tr><th>대</th><th>왕이름</th><th>주전 연대</th><th>통치 기간</th><th>주요 정책</th></tr></thead><tbody><tr><td>1대</td><td><strong>르호보암</strong></td><td>931~913</td><td>17년 통치<br>(41세 즉위)</td><td>1.어머니는 암몬사람 "나아마"임<br>2.무거운 세금과 강제 노역정책으로 나라 분열됨<br>3.유다와 베냐민 족속의 추대로 남유다 왕이됨<br>3.이방 여인과 결혼 우상 숭배함<br>5.산당,아세라상 세우고 남색하도록 방임하고 가증한 일 행함<br>6.애굽왕 "시삭"의 침공받음</td></tr><tr><td>2대</td><td><strong>아비야(아비암)</strong></td><td>913~911</td><td>3</td><td>1."르호보암"과 압살롬딸"(손녀라고도함)마아가"("미가야") 와낳은아들<br>2.여호와 앞에서 온전치 못함.</td></tr><tr><td>3대</td><td><strong>아사★</strong></td><td>911~870</td><td>41</td><td>1.아버지"아비야"왕과 어머니 "마아가"와 낳은아들<br>2.산당,주상,아세라상,남색 없앰<br>3.이스라엘 바아사왕과 싸움위해 아람벤하닷과 동맹을 맺음→선견자 "하나니"가책망하니→옥가두고 백성 학대함<br>4.발병 치료를 하나님께 구하지않고 의원에게 도움 요청함</td></tr><tr><td>4대</td><td><strong>여호사밧★</strong></td><td>873~848</td><td>25(35세때즉위)</td><td>1.산당,아세라묵상 제거함.<br>2.종교개혁,재판개혁 단행<br>3.모압과 암몬 공격시 온백성과 기도로 무찌름<br>4.아합과 동맹하고 아합딸 "아달랴"와 자신의 왕자 여호람과 결혼시킴<br>5.길르앗 라못 전투에서 패배<br>6.엘리야 시대이고 집권 후반에는 엘리사 시대임</td></tr><tr><td>5대</td><td><strong>여호람</strong></td><td>848~841</td><td>8(32세)</td><td>1.아합의딸 아달랴와 결혼. 악한왕</td></tr><tr><td>6대</td><td><strong>아하시야</strong></td><td>841</td><td>1(22)♥</td><td>1.어머니 아달랴. 악한왕임<br>2.예후에게 살해됨</td></tr><tr><td>7대</td><td><strong>아달랴(여)</strong></td><td>841~835</td><td>7♥</td><td>1.아합과 이세벨의 딸<br>2.남편 아하시야 살해된후 왕의 일가족을 모두 죽이고 왕이됨.</td></tr><tr><td>8대</td><td><strong>요아스☆</strong></td><td>835~796</td><td>40(7)♥</td><td>1.아하시야 이복누이"여호세바"의 도움으로 6년 숨겨 양육됨<br>2.여호세바 남편 제사장 "여호야다"의 주도로 아달랴를 죽이고 7세에 왕으로 세워짐<br>3.무너진 성전 재건함<br>4.여호야다 사후 왕권이 약화됨<br>5.선지자의 예언 듣지않음 특히 여호야다 아들 스가랴 선지자 하나님 심판 메시지 듣고 돌로쳐 죽임.<br>6.아람 침공시 상처 입었고 부하 배반으로 살해됨.</td></tr><tr><td>9대</td><td><strong>아마샤★</strong></td><td>796~767</td><td>29(25)</td><td>1.요아스와 여호앗단의 아들<br>2.요아스가 부하"사밧"과 "여호사밧" 반역으로 살해된후 왕이됨<br>3.반역자는 처형-모세 율법따라 자식들은 죽이지않음<br>4.소금 골짜기에서 에돔사람 만명 죽이고 셀라성 정복함<br>5.산당을 없애지 않음.<br>6.여호와 앞에 정직히 행하였으나 온전한 마음으로 행하지 않음</td></tr><tr><td>10대</td><td><strong>웃시야☆<br>(아사랴)</strong></td><td>790~740</td><td>52(16)</td><td>1.아마샤와 여골리야의 아들<br>2.여호와 보시기에 옳은일 하였으나 산당을 제거하지 않음<br>3.군사,건축,농사 기술의 전문가임<br>4.유다의 황금기 구현<br>5.선지자 스가랴 있을때는 형통했으나 떠나자 사람을 의지함<br>6.말년에 교만함. 직접분향 하려다 제사장의 나가라는 말을 듣지않아 문둥병 걸려서 죽기까지 별궁에 거함-비운의왕</td></tr><tr><td>11대</td><td><strong>요담★</strong></td><td>750~731</td><td>16(25)</td><td>1.웃시야와 사독의 딸"여루사"의아들<br>2.선지자 이사야 사역시작함<br>3.정직하나 산당 제거 못함.</td></tr><tr><td>12대</td><td><strong>아하스</strong></td><td>735~715</td><td>16(20)</td><td>1.악정을 배풀고 아들을 산채로 불태워 우상에게 재물로 바침<br>2.산당,산언덕,모든푸른나무 아래에서 우상에게 재사 지냄<br>3.선지자 이사야,미가임<br>4.시리아왕 르신과 이스라엘왕 베가 연합군 예루살렘 침공시 이사야의 하나님 말씀 듣지않고 앗수루의 디글랏빌레셀3세 에게 도움 요청</td></tr><tr><td>13대</td><td><strong>히스기야★</strong></td><td>715~686</td><td>29(25)</td><td>1.아버지 아하스와 어머니 아비야임<br>2.예루살렘 성전 수리 산당없앰<br>3.앗수르 공격시 이사야에게 도움 요청<br>4.병들어 죽게 되었을때 기도하여15년 생명 연장받음(일영표 10도 물림)<br>5.병이 낫자 하나님 찬양 감사의 글을 씀<br>6.바벨론 사신들에게 나라의 보물과 무기 보여주면서 자랑함-하나님 대신 자기가 영광취함<br>7.이사야의 책망 듣고 보여준 모든것이 바벨론에 빼앗기고 후손들이 바벨론 포로 될것이라 예언 들음<br>8.앗수르 침략 대비 예루살렘 수비 강화하고 기혼샘에서 실로암까지 물을 끌어올 터널 건설함</td></tr><tr><td>14대</td><td><strong>므낫세</strong></td><td>686~642</td><td>55(12)</td><td>1.히스기야와 헵시바 아들<br>2.악한 정치인이며 55년 통치한 최장수왕<br>3.히스기야가 헐은 산당을 다시 세우고 아합처럼 이방 종교를 좇고 선지자와 죄없는 백성죽임<br>4.성전 두마당에 일월성신 위한제단쌓음.<br>5.점치고 사술 행하고 신접한자와 박수 신임함<br>6.아세라 목상 성전에 세움<br>7.자기 아들 불가운데로 지나가게 하는 제사행위 행함(몰렉,밀곰)</td></tr><tr><td>15대</td><td><strong>아몬</strong></td><td>642~640</td><td>2(22)♥</td><td>1.악한왕<br>2.신하들의반역으로살해됨</td></tr><tr><td>16대</td><td><strong>요시야★</strong></td><td>640~609</td><td>31(8)</td><td>1.아몬과 여디다의 아들로 8세때 왕이됨<br>2.16세때 다윗의 하나님을 구하였으며 산당 아세라여신상 제거함<br>3.바알제단 헐고 분향단 찍어버림<br>4.이방 제사장들의 뼈를 그들이 제사하는 단위에 불살라 유다와 예루살렘 정결케함<br>5.하나님께 네눈으로 재앙을 보지 못할 것을 약속받음<br>6.제사장 힐기야 에게 성전수리를 위해 헌금함 비치 지시함-헌금함 속에서 율법책 발견-옷을찟으면 회개하고 이스라엘이 얼마나 하나님께 범죄했는지 인정<br>7.애굽왕 느고가 앗수를 치려고 유브라데강 갈그미스로 진격시-이를 막으려고 므깃도 골짜기로 진격-전투중 애굽군의 화살맞고 예루살렘으로 돌아왔으나 결국죽음(반앗수르정책)<br>8.예레미야 선지자 애가 지어 백성들과 함께 애통히 부르게함</td></tr><tr><td>17대</td><td><strong>여호아하스</strong></td><td>609</td><td>3개월</td><td>1.요시야와 "하무달" 사이의 둘째 아들,악한왕<br>2.요시야가 므깃도 전투에서 사망후 국민들 왕으로추대<br>3.애굽왕 바로느고에 의해 폐위되어 애굽으로 추방되어 그곳에서 죽음</td></tr><tr><td>18대</td><td><strong>여호야김</strong></td><td>609~597</td><td>11(25)</td><td>1.요시야와 "스비다" 사이에 태어 난 첫째 아들, 이름은 엘리아김<br>2.애굽왕에 의해 여호아하스가<br>3개월만에 폐위되고 왕이되어 여호와 김으로 개명받음, 악한왕<br>3.심판을 외친 선지자 우리야를 죽임<br>4.예례미야가 대언하고 바룩이 기록한 첫번째 예언서 칼로 찟고 불태움(두번째 예언서 기록함)<br>5.예레미야와 바룩을 죽이려 하였으나 하나님이 숨겨줌<br>6.느브갓네살이 유프라데 강변 수리아 지방 갈그미스 전투에서 애굽왕 바로느고 군대 격파후 3년간 바벨론에 조공바침<br>7.4년차에 바벨론의 애굽 재침략 실패를 틈타 바벨론 배반함<br>8.예례미야 예언대로 바벨론 느브갓네살 왕에게 잡혀감</td></tr><tr><td>19대</td><td><strong>여고냐</strong></td><td>597</td><td>3개월</td><td>1.여호야김과 "느후스다"의 아들<br>2.예례미야 예언대로 즉위 3개월째 느브갓네살에 의해 바벨론으로 포로로 끌려감<br>3.바벨론왕 에윌므로닥 즉위시 37년만에 풀려남</td></tr><tr><td>20대</td><td><strong>시드기야</strong></td><td>597~586</td><td>11(21)</td><td>1.요시야와 립나 사람 "하무달"사이의 셋째 아들, 악한왕<br>2.원래 이름은 "맛다니야"임 바벨론 느브갓네살에 의해 꼭두각시 왕으로 세워지고 이름도 바벨론식으로 시드기야로 개명 받음<br>3.나약한 성격으로 예례미야의 하나님의 뜻을 따르지 않고 반 바벨론 친 애굽 정책씀<br>4.예례미야를 토굴옥 음실→다음은시위대 뜰에 가두고→다음은진흙 구덩이에 던지고→다시시 위대 뜰에가둠<br>5.예례미야 예언대로 예루살렘 함락되고 아들과 모든 귀인들이 왕의 목전에서 죽임 당함<br>6.시드기야는 눈을 빼이고 사슬에 결박되어 바벨론으로 끌려가서 죽는 날까지 평생 옥에 갇힘.</td></tr></tbody></table></div>
+<h3>북이스라엘 왕들의 역사</h3>
+<div class="table-scroll kings-table"><table><thead><tr><th>대</th><th>왕이름</th><th>주전 연대</th><th>통치 기간</th><th>주요 정책</th></tr></thead><tbody><tr><td>1대</td><td><strong>여로보암</strong></td><td>931-910</td><td>22년 통치</td><td>1.에브라임 족속 스레다 사람 느밧의 아들 어머니:수루아<br>2.솔로몬 다윗성 건축 책임자임명<br>3.선지자 아히야 이스라엘 10지파왕이 되리라 예언<br>4.솔로몬 피해 애굽으로 망명<br>5.르호보암 실정으로 북이스라엘왕으로 추대<br>6.단과 벧엘에 금송아지 우상 만들고섬기게 함<br>7.아들 아비야 죽음<br>8.나답이 왕위 계승</td></tr><tr><td>2대</td><td><strong>나답♥</strong></td><td>910~909</td><td>2</td><td>1.여로보암 아들로 바아사에게 살해됨</td></tr><tr><td>3대</td><td><strong>바아사</strong></td><td>909~886</td><td>24</td><td>1.바아사가 블레셋과 전투중 나답과 여로보암 혈육 멸족시키고 왕이됨</td></tr><tr><td>4대</td><td><strong>엘라♥</strong></td><td>886~885</td><td>2</td><td>1.바아사의 아들 시므리의 모반으로 살해됨</td></tr><tr><td>5대</td><td><strong>시므리♥</strong></td><td>885</td><td>7일</td><td>1.오므리의 공격으로 7일만에 자살함</td></tr><tr><td>6대</td><td><strong>오므리</strong></td><td>885~874</td><td>12</td><td>1.엘라의 군대장관<br>2.블레셋과 깁브돈 전투중 시므리 모반 소식 듣고 왕으로 추되되어 회군하여 디르사성 함락<br>3.사마리아를 세멜에게 금 두달란트 주고 사서 수도로 정함<br>4.모압을 속국화 하고 번영함</td></tr><tr><td>7대</td><td><strong>아합</strong></td><td>874~853</td><td>22</td><td>1.부인 시돈왕 엣바알의 딸 이세벨<br>2.우상 숭배와 가장 탐욕적인 왕<br>3.징계로 하나님 가뭄줌<br>4.엘리야와 갈멜산 바알선지자 450명과 아세라선지자 400명과 대결<br>5.이세별의 제안으로 이스르엘 나봇의 포도원 빼앗고 나봇을 돌로쳐 죽임<br>6.하나님 징계 예언듣고 회개함으로 재앙 아들대로 넘김 받음<br>7.유다왕 여호사밧 동맹군과 함께 길르앗 라못에서 아람과 전투에서 화살맏고 피흘려 죽음. 씻은피 개들이 핥음</td></tr><tr><td>8대</td><td><strong>아하시야</strong></td><td>853~852</td><td>2</td><td>1.다락난간에 떨어져 다쳐 침상에서 죽음<br>2.바알세붑에게 회복 할것인지 물으려보냄<br>3.엘리야가 침상에서 죽으리라 예언함<br>4.오므리 왕조 마지막 왕</td></tr><tr><td>9대</td><td><strong>여호람♥</strong></td><td>852~841</td><td>12</td><td>1.아합의 아들 아하시야 동생<br>2.유다왕 여호사벳과 에돔왕과 함께 모압을 칠때 엘리사의 기도로 물을 얻음<br>3.아람왕 하사엘과 전투에서 상처입고 요양중 예후의 화살에 죽임당함.</td></tr><tr><td>10대</td><td><strong>예후</strong></td><td>841~814</td><td>28</td><td>1.님시의 손자이며 여호사밧의 아들<br>2.요람의 군대장관의로 엘리사의 제자에게 기름부움 받고 왕으로 추대되어 요람을 화살로 죽임<br>3.요람왕과 아합 70 왕자,가르키는 사람들과 이세벨을 죽임.<br>4.요람왕은 이스르엘 나봇의 토지에서 죽었고 이세벨도 그토지에 장사지냄<br>5.문병온 유다왕 아하시야와 그형제 42명을 죽임.<br>6.바알 선지자들,바알신당,바알상을없애고 하나님께 칭찬받음-4대까지 왕위 유지 약속받음<br>7.권력쟁취를 위해 하나님 이용-금송아지 섬김.</td></tr><tr><td>11대</td><td><strong>여호아하스</strong></td><td>814~798</td><td>17</td><td>1.아세라 목상 섬김.<br>2.아람왕 하사엘과 벤하닷 공격시하나님께 회개하고 도움요 청하여 목숨 건짐</td></tr><tr><td>12대</td><td><strong>요아스</strong></td><td>798~782</td><td>16</td><td>1.엘리사가 죽을때 찾아가서 도움 요청. 창을 열고 화살을 쏘고 화살들을 땅에 3번침(5~6회 치지 않음)</td></tr><tr><td>13대</td><td><strong>여로보암2세</strong></td><td>793~753</td><td>41</td><td>1.영토 회복으로 국가 번영<br>2.왕과 백성 부패,불의한 재판으로 사회정의 무너짐<br>3.선지자로는 아모스,호세아가 있슴.</td></tr><tr><td>14대</td><td><strong>스가랴♥</strong></td><td>753~752</td><td>6개월</td><td>1.살룸의 모반으로 살해됨<br>2.예후 왕조 마지막 왕</td></tr><tr><td>15대</td><td><strong>살룸♥</strong></td><td>752</td><td>1개월</td><td>1.후계자 므나헴에게 살해됨.</td></tr><tr><td>16대</td><td><strong>므나헴</strong></td><td>752~742</td><td>10</td><td>1.가디의 아들,살룸을 죽이고 왕이됨<br>2.딥사를 칠때 문을 열지 않았다는이유로 성중 임신 여자들의 배를가른 잔혹한 자.여호와 보시기에 악한 왕임<br>3.앗수르왕 "불"이 침략시 이스라엘부자들에게 은 50세겔씩 토색해서 1000달란트를 주어서 자신을 돕게함.(1달란트 3000세겔,신약시대 6000 데나리온)</td></tr><tr><td>17대</td><td><strong>브가히야♥</strong></td><td>742~740</td><td>2</td><td>1.므나헴의아들<br>2.여로보암 처럼 우상숭배와 악행을 자행<br>3.르말랴의 아들 "베가"에 암살당함<br>4.친 앗수르 정책 폄</td></tr><tr><td>18대</td><td><strong>베가♥</strong></td><td>732~722</td><td>9</td><td>1.르말랴의 아들 로브가히야 왕의 장관<br>2.반란을 일으켜 왕을 죽이고 왕이됨<br>3.아람왕 르신과 동맹하여 반 앗수르 정책을 폈으며 유다를 공격함.<br>4.앗수르 다글랏빌레셀(불)에게 공격받고 주요도시 빼앗김<br>5.엘라의 아들 호세아에게 죽임 당하고 왕권 빼앗김<br>6.여로보암과 같이 우상 숭배하고 완악한 왕임</td></tr><tr><td>19대</td><td><strong>호세아</strong></td><td>732~722</td><td>9</td><td>1.엘라의 아들로 이스라엘 마지막 왕<br>2.베가를 죽이고 왕이됨<br>3.앗수르 살만에셀이 침략하자 조공 바침<br>4.애굽과 동맹후 앗수르 배반하고 조공 바치지 않음<br>5.살만에셀 재침입시 옥에 갇히고 수도 사마리아 함락되고 이스라엘 멸망됨<br>6.하나님 앞에 죄를 범하고 다른 신을 경외하고 이방나라 규례 지키는 혼합 정책 펼친 악한 왕임<br>7.남 유다 보다 136년 전에 멸망</td></tr></tbody></table></div>
+<h3>선지자 활동 요약 — 활동 시점과 당시 왕</h3>
+<p class="hint">『유다_이스라엘_선지자 도표』의 활동 연대를 기준으로, 위 왕들의 재위 연대와 겹치는 왕을 함께 표시했습니다.</p>
+<div class="table-scroll prophet-table"><table><thead><tr><th>구분</th><th>선지자/사건</th><th>활동 연대</th><th>당시 남유다 왕</th><th>당시 북이스라엘 왕</th></tr></thead><tbody><tr><td><span class="badge b-south">남유다</span></td><td>선지자 하나니 (Hanani, 대하 16:7)</td><td>BC 890</td><td>아사★ (BC 911~870)</td><td>바아사 (BC 909~886)</td></tr><tr><td><span class="badge b-north">북이스라엘</span></td><td>엘리야, 미가야 (북)</td><td>BC 870</td><td>아사★ (BC 911~870)<br>여호사밧★ (BC 873~848)</td><td>아합 (BC 874~853)</td></tr><tr><td><span class="badge b-north">북이스라엘</span></td><td>엘리사 (북, 892–832?)</td><td>BC 892~832</td><td>아사★ (BC 911~870)<br>여호사밧★ (BC 873~848)<br>여호람 (BC 848~841)<br>아하시야 (BC 841)<br>아달랴(여) (BC 841~835)<br>요아스☆ (BC 835~796)</td><td>바아사 (BC 909~886)<br>엘라♥ (BC 886~885)<br>시므리♥ (BC 885)<br>오므리 (BC 885~874)<br>아합 (BC 874~853)<br>아하시야 (BC 853~852)<br>여호람♥ (BC 852~841)<br>예후 (BC 841~814)</td></tr><tr><td><span class="badge b-south">남유다</span></td><td>요엘 (835-796)</td><td>BC 835~796</td><td>아달랴(여) (BC 841~835)<br>요아스☆ (BC 835~796)<br>아마샤★ (BC 796~767)</td><td>예후 (BC 841~814)<br>여호아하스 (BC 814~798)<br>요아스 (BC 798~782)</td></tr><tr><td><span class="badge b-south">남유다</span></td><td>제사장 여호야다의 개혁 (남,대하23)</td><td>BC 830</td><td>요아스☆ (BC 835~796)</td><td>예후 (BC 841~814)</td></tr><tr><td><span class="badge b-north">북이스라엘</span></td><td>요나 (북&amp;니느웨, 793-753)</td><td>BC 793~753</td><td>아마샤★ (BC 796~767)<br>웃시야☆
+(아사랴) (BC 790~740)</td><td>요아스 (BC 798~782)<br>여로보암2세 (BC 793~753)<br>스가랴♥ (BC 753~752)</td></tr><tr><td><span class="badge b-north">북이스라엘</span></td><td>미가야 (북, 764-724)</td><td>BC 764~724</td><td>웃시야☆
+(아사랴) (BC 790~740)<br>요담★ (BC 750~731)<br>아하스 (BC 735~715)</td><td>여로보암2세 (BC 793~753)<br>스가랴♥ (BC 753~752)<br>살룸♥ (BC 752)<br>므나헴 (BC 752~742)<br>브가히야♥ (BC 742~740)<br>베가♥ (BC 732~722)<br>호세아 (BC 732~722)</td></tr><tr><td><span class="badge b-north">북이스라엘</span></td><td>호세아 (북, 764-723 )</td><td>BC 764~723</td><td>웃시야☆
+(아사랴) (BC 790~740)<br>요담★ (BC 750~731)<br>아하스 (BC 735~715)</td><td>여로보암2세 (BC 793~753)<br>스가랴♥ (BC 753~752)<br>살룸♥ (BC 752)<br>므나헴 (BC 752~742)<br>브가히야♥ (BC 742~740)<br>베가♥ (BC 732~722)<br>호세아 (BC 732~722)</td></tr><tr><td><span class="badge b-north">북이스라엘</span></td><td>아모스 (북, 760-755 )</td><td>BC 760~755</td><td>웃시야☆
+(아사랴) (BC 790~740)</td><td>여로보암2세 (BC 793~753)</td></tr><tr><td><span class="badge b-south">남유다</span></td><td>미가 (남, 737-690)</td><td>BC 737~690</td><td>요담★ (BC 750~731)<br>아하스 (BC 735~715)<br>히스기야★ (BC 715~686)</td><td>베가♥ (BC 732~722)<br>호세아 (BC 732~722)</td></tr><tr><td><span class="badge b-south">남유다</span></td><td>이사야 (남, 739-686)</td><td>BC 739~686</td><td>요담★ (BC 750~731)<br>아하스 (BC 735~715)<br>히스기야★ (BC 715~686)<br>므낫세 (BC 686~642)</td><td>베가♥ (BC 732~722)<br>호세아 (BC 732~722)</td></tr><tr><td><span class="badge b-south">남유다</span></td><td>오뎃 (Oded, 대하28:9)</td><td>BC 730</td><td>아하스 (BC 735~715)</td><td>베가♥ (BC 732~722)<br>호세아 (BC 732~722)</td></tr><tr><td><span class="badge b-south">남유다</span></td><td>나훔 (664-612)</td><td>BC 664~612</td><td>므낫세 (BC 686~642)<br>아몬 (BC 642~640)<br>요시야★ (BC 640~609)</td><td>—</td></tr><tr><td><span class="badge b-south">남유다</span></td><td>스바냐 (635)</td><td>BC 635</td><td>요시야★ (BC 640~609)</td><td>—</td></tr><tr><td><span class="badge b-south">남유다</span></td><td>예레미야 (626-593)</td><td>BC 626~593</td><td>요시야★ (BC 640~609)<br>여호아하스 (BC 609)<br>여호야김 (BC 609~597)<br>여고냐 (BC 597)<br>시드기야 (BC 597~586)</td><td>—</td></tr><tr><td><span class="badge b-south">남유다</span></td><td>하박국 (609-600)</td><td>BC 609~600</td><td>요시야★ (BC 640~609)<br>여호아하스 (BC 609)<br>여호야김 (BC 609~597)</td><td>—</td></tr><tr><td><span class="badge b-south">남유다</span></td><td>다니엘과 친구들이 잡혀감 (607)</td><td>BC 607</td><td>여호야김 (BC 609~597)</td><td>—</td></tr><tr><td><span class="badge b-south">남유다</span></td><td>다니엘 (605-530)</td><td>BC 605~530</td><td>여호야김 (BC 609~597)<br>여고냐 (BC 597)<br>시드기야 (BC 597~586)</td><td>—</td></tr><tr><td><span class="badge b-south">남유다</span></td><td>에스겔 (593-570)</td><td>BC 593~570</td><td>시드기야 (BC 597~586)</td><td>—</td></tr></tbody></table></div>
+<h3>연대별 원표 (선지자 도표)</h3>
+<div class="table-scroll chart-table"><table><thead><tr><th>연대(BC)</th><th>구분</th><th>사건/선지자</th><th>활동 연대</th><th>남유다(도표)</th><th>북이스라엘(도표)</th></tr></thead><tbody><tr><td>930</td><td><span class="badge b-other">사건/기타</span></td><td>르호보암 여로보암 학대로 남북분단</td><td>BC 930</td><td>930-913 르호보암 (Rehoboam,왕상12,대하10-12)</td><td>930-909 여로보암 (Jeroboam I, 왕상12)</td></tr><tr><td>920</td><td><span class="badge b-other">사건/기타</span></td><td>여로보암 산당 건축</td><td>BC 920</td><td></td><td></td></tr><tr><td>900</td><td><span class="badge b-other">사건/기타</span></td><td>바아사 나답 살해</td><td>BC 900</td><td>910-869 아사 (Asa,왕상15,대하14-16)</td><td>909-908 나답 (Nadab,왕상15)</td></tr><tr><td>890</td><td><span class="badge b-south">남유다</span></td><td>선지자 하나니 (Hanani, 대하 16:7)</td><td>BC 890</td><td>(개혁,말년에 하나님 의지하지 않음)</td><td></td></tr><tr><td>880</td><td><span class="badge b-other">사건/기타</span></td><td>시므리 엘라 살해, 왕이 된 후 자살</td><td>BC 880</td><td></td><td>886-885 엘라 (Elah,왕상16)</td></tr><tr><td>880</td><td><span class="badge b-other">구분 미표기</span></td><td>디브니, 오므리 북이스라엘 둘로 나뉨</td><td>BC 880</td><td></td><td>885 시므리 (Zimri,왕상16)</td></tr><tr><td>880</td><td><span class="badge b-other">구분 미표기</span></td><td>오므리, 사마리아로 수도 옮김</td><td>BC 880</td><td></td><td>885-880 디브니 (Tibni,왕상16)</td></tr><tr><td>870</td><td><span class="badge b-north">북이스라엘</span></td><td>엘리야, 미가야 (북)</td><td>BC 870</td><td>872-848 여호사밧 (Jehoshaphat,왕상22,대하17)</td><td>873-853 아합 (Ahab, 왕상16,대하18)</td></tr><tr><td>850</td><td><span class="badge b-north">북이스라엘</span></td><td>엘리사 (북, 892–832?)</td><td>BC 892~832</td><td>853-841 여호람 (Jehoram,왕하8,대하21)</td><td>853-852 아하시야 (Ahaziah, 왕상22)</td></tr><tr><td>830</td><td><span class="badge b-other">에돔</span></td><td>오바댜 (에돔,835?)</td><td>BC 835</td><td>841-835 아달랴 (Athaliah,왕하8,대하22-23)</td><td></td></tr><tr><td>830</td><td><span class="badge b-south">남유다</span></td><td>요엘 (835-796)</td><td>BC 835~796</td><td>841-835 아달랴 (Athaliah,왕하8,대하22-23)</td><td></td></tr><tr><td>830</td><td><span class="badge b-south">남유다</span></td><td>제사장 여호야다의 개혁 (남,대하23)</td><td>BC 830</td><td>841-835 아달랴 (Athaliah,왕하8,대하22-23)</td><td></td></tr><tr><td>780</td><td><span class="badge b-north">북이스라엘</span></td><td>요나 (북&amp;니느웨, 793-753)</td><td>BC 793~753</td><td>792-750 아사랴 (Azariah,왕하15)</td><td>793-753 여로보암 2세 (Jeroboam II, 왕하14)</td></tr><tr><td>760</td><td><span class="badge b-north">북이스라엘</span></td><td>미가야 (북, 764-724)</td><td>BC 764~724</td><td>(후에 악을 행함으로 나병 걸림)</td><td></td></tr><tr><td>760</td><td><span class="badge b-north">북이스라엘</span></td><td>호세아 (북, 764-723 )</td><td>BC 764~723</td><td>(후에 악을 행함으로 나병 걸림)</td><td></td></tr><tr><td>760</td><td><span class="badge b-north">북이스라엘</span></td><td>아모스 (북, 760-755 )</td><td>BC 760~755</td><td>(후에 악을 행함으로 나병 걸림)</td><td></td></tr><tr><td>740</td><td><span class="badge b-other">사건/기타</span></td><td>앗수르 제국 (745-627)</td><td>BC 745~627</td><td></td><td>742-740 브가히야 (Pekahiah, 왕하15)</td></tr><tr><td>740</td><td><span class="badge b-other">구분 미표기</span></td><td>엘리에셀 (740-680)</td><td>BC 740~680</td><td></td><td>742-740 브가히야 (Pekahiah, 왕하15)</td></tr><tr><td>730</td><td><span class="badge b-south">남유다</span></td><td>미가 (남, 737-690)</td><td>BC 737~690</td><td>735-715 아하스 (Ahaz,왕하16,대하28)</td><td>732-722 호세아 (Hoshea, 왕하15)</td></tr><tr><td>730</td><td><span class="badge b-south">남유다</span></td><td>이사야 (남, 739-686)</td><td>BC 739~686</td><td>735-715 아하스 (Ahaz,왕하16,대하28)</td><td>732-722 호세아 (Hoshea, 왕하15)</td></tr><tr><td>730</td><td><span class="badge b-south">남유다</span></td><td>오뎃 (Oded, 대하28:9)</td><td>BC 730</td><td>735-715 아하스 (Ahaz,왕하16,대하28)</td><td>732-722 호세아 (Hoshea, 왕하15)</td></tr><tr><td>720</td><td><span class="badge b-north">북이스라엘 사건</span></td><td>이스라엘 앗수르에 망함 (722-721)</td><td>BC 722~721</td><td></td><td></td></tr><tr><td>700</td><td><span class="badge b-south">남유다 사건</span></td><td>유다 앗수르에 반란 (701)</td><td>BC 701</td><td>(성전 정화,유월절 지킴,개혁)</td><td></td></tr><tr><td>660</td><td><span class="badge b-south">남유다</span></td><td>나훔 (664-612)</td><td>BC 664~612</td><td></td><td></td></tr><tr><td>630</td><td><span class="badge b-south">남유다</span></td><td>스바냐 (635)</td><td>BC 635</td><td>640-609 요시야 (Josiah, 왕하22-23,대하34-35)</td><td></td></tr><tr><td>620</td><td><span class="badge b-south">남유다</span></td><td>예레미야 (626-593)</td><td>BC 626~593</td><td>(개혁,율법책 발견,유월절 지킴)</td><td></td></tr><tr><td>600</td><td><span class="badge b-south">남유다</span></td><td>하박국 (609-600)</td><td>BC 609~600</td><td>609 여호아하스 (Jehoahaz, 왕하23,대하36)</td><td></td></tr><tr><td>600</td><td><span class="badge b-other">사건/기타</span></td><td>바벨론 제국 (605-539)</td><td>BC 605~539</td><td>609-598 여호야김 (Jehoiakim, 왕하23,대하36)</td><td></td></tr><tr><td>600</td><td><span class="badge b-north">북이스라엘 사건</span></td><td>바벨론 이스라엘 지배 시작,</td><td>BC 600</td><td>(하나님의 말씀 불에 태움 - 렘 36)</td><td></td></tr><tr><td>600</td><td><span class="badge b-south">남유다</span></td><td>다니엘과 친구들이 잡혀감 (607)</td><td>BC 607</td><td></td><td></td></tr><tr><td>600</td><td><span class="badge b-south">남유다</span></td><td>다니엘 (605-530)</td><td>BC 605~530</td><td></td><td></td></tr><tr><td>590</td><td><span class="badge b-south">남유다</span></td><td>에스겔 (593-570)</td><td>BC 593~570</td><td>598-597 여호야긴 (Jehoiachin, 왕하24,대하36)</td><td></td></tr><tr><td>580</td><td><span class="badge b-south">남유다 사건</span></td><td>유다 바벨론(느부갓네살)에 망함 (586)</td><td>BC 586</td><td>597-586 시드기야 (Zedekiah, 왕하24,대하36)</td><td></td></tr></tbody></table></div>
+
+  </div>
+</section><section class="acc-panel" id="sec-gentiles" hidden aria-labelledby="sec-gentiles-btn">
+  <div class="panel-head">
+    <div>
+      <h2>이방 나라들의 통치자들</h2>
+      <p class="panel-sub">앗수르·아람·애굽·바벨론·바사의 통치자와 성경 구절</p>
+    </div>
+    <button class="panel-close" type="button" data-close aria-label="섹션 닫기">닫기</button>
+  </div>
+  <div class="panel-body">
+<div class="note">성경에 언급된 이방 나라들의 통치자를 워크북 순서대로 정리했습니다. 참조 구절과 비고는 원표의 표기를 따릅니다.</div>
+<h3>앗수르(Assyria) 제국의 통치자들</h3>
+<div class="table-scroll rulers-table"><table><thead><tr><th>왕이름</th><th>통치연대(B.C.)</th><th>참조구절</th><th>비고</th></tr></thead><tbody><tr><td>디글랏 빌레셀 3세</td><td>745-727</td><td>왕하 15:29; 대하 28:20</td><td>남북 이스라엘 영토 점령</td></tr><tr><td>살만에셀 5세</td><td>727-722</td><td>왕하 17:4-6</td><td>북이스라엘을 멸망시킴</td></tr><tr><td>사르곤 2세</td><td>721-705</td><td></td><td>2만7천 명을 사마리아로부터 강제 이주시킴</td></tr><tr><td>산헤립(샐나캐리브)</td><td>704-681</td><td>왕하 18:13-19:37<br>대하 32:1-23</td><td>유다 정복에 실패하고 아들 에살핫돈에게 살해됨</td></tr><tr><td>에살핫돈</td><td>681-669</td><td>왕하 21:1-9</td><td>속국들의 반란을 막기 위해 군신 조약을 맺어 충성을 맹세토록 함</td></tr><tr><td>앗술바니팔</td><td>669-633</td><td>왕하 23:29; 대하 33:11</td><td>유다 침공</td></tr><tr><td>앗술에텔일라니</td><td>633-622</td><td></td><td></td></tr><tr><td>신살이스쿤</td><td>621-612</td><td></td><td></td></tr><tr><td>앗술우발릿 2세</td><td>612-608</td><td></td><td></td></tr></tbody></table></div>
+<h3>수리아(Syria) 곧 아람(Aram)의 왕들</h3>
+<div class="table-scroll rulers-table"><table><thead><tr><th>왕이름</th><th>통치연대(B.C.)</th><th>참조구절</th><th>비고</th></tr></thead><tbody><tr><td>르손(헤시온)</td><td>940-915</td><td>왕상 11:23-25; 15:18</td><td>다윗 때 집단을 이뤄 솔로몬 때에 활동</td></tr><tr><td>다브림몬</td><td>915-900</td><td>왕상 15:18</td><td></td></tr><tr><td>벤하닷 1세</td><td>900-860</td><td>왕상 15:18, 20</td><td>유다 왕 아사와 연합하여 북이스라엘을 대적함</td></tr><tr><td>벤하닷 2세</td><td>860-841</td><td>왕상 20장</td><td>북이스라엘 수도 사마리아 침공</td></tr><tr><td>하사엘</td><td>841-806</td><td>왕하 8:7-15</td><td>벤하닷 2세를 살해하고 왕위를 찬탈함</td></tr><tr><td>벤하닷 3세</td><td>806-770</td><td>왕하 13:3</td><td>북이스라엘을 징벌하는 하나님의 심판 도구 역할을 함</td></tr><tr><td>르신</td><td>750-732</td><td>왕하 15:37</td><td>앗수르 왕 디글랏 빌레셀 3세에 의해 다메섹 멸망</td></tr></tbody></table></div>
+<h3>애굽(Egypt)의 바로들</h3>
+<div class="table-scroll rulers-table"><table><thead><tr><th>왕이름</th><th>통치연대(B.C.)</th><th>참조구절</th><th>비고</th></tr></thead><tbody><tr><td>세송크 1세</td><td>945-924</td><td>왕상 14:25-28; 대하 12:2-12</td><td>유다 정복을 목적하고 침공</td></tr><tr><td>오소르콘 1세</td><td>924-888</td><td>대하 14:9-15</td><td>에티오피아와 연합하여 유다를 침공</td></tr><tr><td>타케롯 1세</td><td>888-865</td><td></td><td></td></tr><tr><td>오소르콘 2세</td><td>865-836</td><td></td><td></td></tr><tr><td>세송크 2세</td><td>836</td><td></td><td></td></tr><tr><td>타케롯 2세</td><td>835-811</td><td></td><td></td></tr><tr><td>세송크 3세</td><td>811-772</td><td></td><td>22왕조 중 최장수 통치</td></tr><tr><td>페마이</td><td>772-766</td><td></td><td></td></tr><tr><td>세송크 4세</td><td>766-730</td><td></td><td></td></tr><tr><td>제23왕조</td><td>817-730</td><td></td><td>왕조(리비안스)가 바뀜</td></tr><tr><td>제24왕조</td><td>730-715</td><td></td><td>왕조가 바뀜</td></tr><tr><td>사바카</td><td>715-701</td><td></td><td></td></tr><tr><td>사바타카</td><td>701-690</td><td></td><td></td></tr><tr><td>디르하가</td><td>689-664</td><td></td><td></td></tr><tr><td>타누타만</td><td>664-656</td><td></td><td></td></tr><tr><td>프삼메티쿠스 1세</td><td>664-609</td><td></td><td></td></tr><tr><td>느고</td><td>609-594</td><td>왕하 23:29<br>대하 35:20-24; 렘 46:1-5</td><td>블레셋 땅을 차지하려는 신흥 바벨론을 견제하고자 가사와 아스글론 점령. 므깃도 전투에서 유다 왕 요시야를 죽임. 그후 바벨론의 느부갓네살에 패배해 힘을 잃고 유다에 대한 지배권을 상실함</td></tr><tr><td>프삼메티쿠스 2세</td><td>594-588</td><td></td><td></td></tr><tr><td>아프리에스 호브라</td><td>588-568</td><td></td><td></td></tr><tr><td>아마시스</td><td>568-526</td><td></td><td></td></tr><tr><td>프삼메티쿠스 3세</td><td>526-525</td><td></td><td></td></tr></tbody></table></div>
+<h3>바벨론(Babylon) 제국(갈대아 왕조)의 통치자들</h3>
+<div class="table-scroll rulers-table"><table><thead><tr><th>왕이름</th><th>통치연대(B.C.)</th><th>참조구절</th><th>비고</th></tr></thead><tbody><tr><td>나보폴라살</td><td>625-605</td><td></td><td>앗수르 군대를 멸절시킴</td></tr><tr><td>느부갓네살 2세</td><td>605-562</td><td>왕하 24-25장; 다니엘서</td><td>바벨론 최고의 전성기를 이룸.<br>남왕국 유다를 멸망시킴</td></tr><tr><td>에윌므로닥</td><td>562-560</td><td>왕하 25:27-30; 렘 52:31-34</td><td>포로 된 남유다 왕 여호야긴을 회복시킴</td></tr><tr><td>네르갈사레셀</td><td>560-556</td><td>렘39:3, 13</td><td>느부갓네살의 고관 출신으로 왕의 딸과 결혼 후 처남인 에윌므로닥을 제거하고 왕위에 오름. 선지자 예레미야에게 호의적임</td></tr><tr><td>라바시마르둑</td><td>556</td><td></td><td>아라비아의 테이마에서 은퇴함</td></tr><tr><td>나보니두스(나부나이드)</td><td>556-539</td><td></td><td></td></tr><tr><td>벨사살</td><td>?-539</td><td>단 5:1, 30</td><td>나보니두스의 아들로서 섭정함. 신바벨론을 다스린 갈대아인 왕으로 마지막 통치자.<br>메대-바사의 고레스에 의해 살해됨</td></tr></tbody></table></div>
+<h3>바사(Persia) 혹은 메대-바사(Mede-Persia) 제국의 통치자들</h3>
+<div class="table-scroll rulers-table"><table><thead><tr><th>왕이름</th><th>통치연대(B.C.)</th><th>참조구절</th><th>비고</th></tr></thead><tbody><tr><td>고레스 2세(큐로스)</td><td>539-530</td><td>스 1-3장</td><td>바벨론 포로민들의 귀환 조서를 내림.<br>스룹바벨과 예수아의 귀환</td></tr><tr><td>캄비세스 2세</td><td>529-522</td><td>스 4장</td><td>예루살렘에서의 성전 건축 중단</td></tr><tr><td>바르디야</td><td>522</td><td></td><td>6개월 통치</td></tr><tr><td>느부갓네살 3세</td><td>522</td><td></td><td>3개월 통치</td></tr><tr><td>느부갓네살 4세</td><td>521</td><td></td><td>3개월 통치</td></tr><tr><td>다리오 1세</td><td>521-486</td><td>스 5-6장</td><td>제국 최고의 번성기. 학개와 스가랴가 예언함. 성전이 완공됨</td></tr><tr><td>아하수에로 (크세르크세스 1세)</td><td>486-464</td><td>에 1-9장</td><td>에스더서의 배경</td></tr><tr><td>벨-시만니</td><td>482</td><td></td><td></td></tr><tr><td>사마스-에리바</td><td>482</td><td></td><td></td></tr><tr><td>아닥사스다 1세 (롱기마누스)</td><td>464-424</td><td>스 7-10장<br>느 1-2장</td><td>에스라, 느헤미야의 귀환. 예루살렘 성벽 재건 허락. 말라기의 예언</td></tr><tr><td>다리오 2세</td><td>423-405</td><td></td><td></td></tr><tr><td>아닥사스다 2세(므네몬)</td><td>404-359</td><td>성경의 침묵기</td><td></td></tr><tr><td>아닥사스다 3세(오쿠스)</td><td>358-338</td><td>성경의 침묵기</td><td></td></tr><tr><td>아르세스</td><td>337-336</td><td>성경의 침묵기</td><td></td></tr><tr><td>다리오 3세</td><td>335-331</td><td>성경의 침묵기</td><td></td></tr></tbody></table></div>
+  </div>
+</section><section class="acc-panel" id="sec-returns" hidden aria-labelledby="sec-returns-btn">
+  <div class="panel-head">
+    <div>
+      <h2>1-2-3차 포로귀환 역사</h2>
+      <p class="panel-sub">귀환, 성전 재건, 개혁, 성벽 재건의 연대표</p>
+    </div>
+    <button class="panel-close" type="button" data-close aria-label="섹션 닫기">닫기</button>
+  </div>
+  <div class="panel-body">
+<div class="note">연대는 워크북 표기(주전 기준)를 따르며, 물음표는 원표에서 연대가 확실하지 않은 항목입니다.</div>
+<h3>1차포로귀환 - 성전재건</h3>
+<div class="table-scroll returns-table"><table><thead><tr><th>연대</th><th>사건내역</th><th>성 구</th><th>비 고</th></tr></thead><tbody><tr><td>538</td><td>바벨론의 분봉왕 다리오 임명</td><td>단 5:31</td><td>70이레의 계시</td></tr><tr><td>538</td><td>다니엘의 중보기도</td><td>단 9:1-27</td><td></td></tr><tr><td>538</td><td>다니엘의 사자굴 사건</td><td>단 6:1-28</td><td></td></tr><tr><td>538</td><td>페르시아 고레스의 포로 귀환 칙령</td><td>스 1:1-4, 대하 36:23</td><td>BC.605년 1차 포로후 70년만에 귀환</td></tr><tr><td>537</td><td>유대인의 제1차 포로 귀환</td><td>스 2:1-67</td><td>스룹바벨 영도하의 귀환</td></tr><tr><td>536</td><td>다니엘, 힛데겔 강가의 환상</td><td></td><td></td></tr><tr><td>536</td><td>성전 재건 착공</td><td>스 3:8-13</td><td></td></tr><tr><td>536</td><td>사마리아인의 방해로 인한 성전 재건 중단</td><td>스 4:1-24</td><td>B.C.520년까지 중단됨 (16년간)</td></tr><tr><td>530</td><td>다니엘의 사망</td><td></td><td></td></tr><tr><td>522</td><td>다리오 1세의 바사왕 등극</td><td></td><td>38년 통치</td></tr><tr><td>520</td><td>학개, 스가랴 선지자의 사역</td><td>학 1:1;슥 1:1</td><td></td></tr><tr><td>520</td><td>성전 재건작업 재개</td><td>스 5:2, 학 1:1</td><td></td></tr><tr><td>516</td><td>제 2성전 완공</td><td>스 6:13-15</td><td>다리오 제6년에 완공됨</td></tr><tr><td>486</td><td>아하수에로의 바사 통치</td><td></td><td></td></tr><tr><td>483</td><td>아하수에로 왕의 잔치</td><td>에 1:3-22</td><td>왕후 와스디의 폐위</td></tr><tr><td>480</td><td>그리이스의 바사 침공</td><td></td><td></td></tr><tr><td>479</td><td>왕후로 피택된 에스더</td><td>에 2:1-18</td><td></td></tr><tr><td>478</td><td>아하수에로 암살 음모</td><td>에 2:21-23</td><td>모르드개의 공헌</td></tr><tr><td>475</td><td>스가랴의 사역 종결</td><td></td><td></td></tr><tr><td>474</td><td>하만의 유대인 말살 음모와 실패</td><td>에 3:1-7:10</td><td>태양력4-5월</td></tr><tr><td>473</td><td>모르드개에 의한 부림절 제정</td><td>에 9:20-32</td><td>태양력3월</td></tr></tbody></table></div>
+<h3>2차포로귀환 - 개혁운동</h3>
+<div class="table-scroll returns-table"><table><thead><tr><th>연대</th><th>사건내역</th><th>성 구</th><th>비 고</th></tr></thead><tbody><tr><td>464</td><td>바사 아닥사스다 1세의 등극</td><td></td><td>41년 통치</td></tr><tr><td>458</td><td>아닥사스다 왕의 포로 귀환 조서</td><td>스 7:11-26</td><td></td></tr><tr><td>458</td><td>유대인의 제2차 포로 귀환</td><td>스 7:1-10</td><td>에스라(율법학자) 영도하의 귀환</td></tr><tr><td>?</td><td>예루살렘 성벽 재건과 방해 공작</td><td>스 4:7-16</td><td>사마리아인들의 방해</td></tr><tr><td>?</td><td>예루살렘 성벽 재건 중단</td><td>느 1:1-3</td><td></td></tr><tr><td>?</td><td>에스라의 개혁 운동(창조시대 부터 교육)</td><td>스 9:1-10:44</td><td>교과서 - 역대상.하, 에스라</td></tr></tbody></table></div>
+<h3>3차포로귀환 - 성벽재건</h3>
+<div class="table-scroll returns-table"><table><thead><tr><th>연대</th><th>사건내역</th><th>성 구</th><th>비 고</th></tr></thead><tbody><tr><td>444</td><td>아닥사스다의 포로 귀환 조서</td><td>느 1:4-2:9</td><td></td></tr><tr><td>444</td><td>유대인의 제 3차 포로 귀환</td><td>느 2:10,11</td><td>느헤미야 영도하의 귀환</td></tr><tr><td>444</td><td>예루살렘 성벽 중건 재개</td><td>느 3:1-32</td><td>성벽 중건 재개 후 52일만에 완공</td></tr><tr><td>444</td><td>예루살렘 성벽 완공</td><td>느 6:15</td><td></td></tr><tr><td>444</td><td>느헤미야의 인구조사</td><td>느 7:5-69</td><td>회중 42,360명, 노비 7,337명,<br>노래하는 남녀 245명</td></tr><tr><td>444</td><td>예루살렘 성벽 낙성식</td><td>느 12:27-47</td><td></td></tr><tr><td>435</td><td>말라기 선지자의 활동</td><td></td><td>약 10년 동안 사역</td></tr><tr><td>433</td><td>바벨론으로 돌아간 느헤미야</td><td>느 13:6</td><td></td></tr><tr><td>432</td><td>느헤미야의 2차 귀국과 개혁운동</td><td>느 13:6-31</td><td></td></tr></tbody></table></div>
+  </div>
+</section><section class="acc-panel" id="sec-paul" hidden aria-labelledby="sec-paul-btn">
+  <div class="panel-head">
+    <div>
+      <h2>바울선교여행</h2>
+      <p class="panel-sub">1·2·3차 전도여행과 로마행 지도 및 요약</p>
+    </div>
+    <button class="panel-close" type="button" data-close aria-label="섹션 닫기">닫기</button>
+  </div>
+  <div class="panel-body">
+<div class="note">원본 지도는 워크북의 『바울선교여행』 시트에 있는 이미지입니다. 아래 표는 지도에 표시된 연대와 사도행전의 여정 구간을 정리한 것입니다.</div>
+<figure class="img-card wide">
+  <button class="img-button" type="button" data-zoom-src="assets/images/paul-mission-map.jpg" data-zoom-title="바울의 선교여행 지도" aria-label="바울의 선교여행 지도 확대 보기">
+    <img src="assets/images/paul-mission-map.jpg" alt="바울의 선교여행 지도" loading="lazy">
+    <span class="zoom-hint">클릭하여 확대</span>
+  </button>
+  <figcaption><strong>바울의 선교여행 지도</strong><br>1·2·3차 전도여행과 로마행 경로</figcaption>
+</figure>
+<h3>여정 요약</h3>
+<div class="table-scroll paul-table"><table><thead><tr><th>구분</th><th>연대(지도 표기)</th><th>주요 지점</th><th>성경 구절</th></tr></thead><tbody><tr><td>바울의 회심</td><td>AD 46 이전 표기</td><td>다메섹 → 예루살렘</td><td>행 9:1-31; 갈 1:15-17</td></tr><tr><td>제1차 전도여행</td><td>AD 46</td><td>안디옥(수리아) → 구브로 → 안디옥(비시디아) → 루스드라 → 더베</td><td>행 13:1–14:28</td></tr><tr><td>제2차 전도여행</td><td>AD 50</td><td>안디옥 → 마게도냐 → 고린도 → 에베소 → 예루살렘</td><td>행 15:36–18:22</td></tr><tr><td>제3차 전도여행</td><td>AD 53</td><td>에베소 → 마게도냐 → 고린도 → 예루살렘</td><td>행 18:23–21:17</td></tr><tr><td>바울의 로마행</td><td>AD 59–62</td><td>예루살렘 → 가이사랴 → 로마(2년 구금)</td><td>행 21:1–28:31</td></tr></tbody></table></div>
+  </div>
+</section><section class="acc-panel" id="sec-genealogy" hidden aria-labelledby="sec-genealogy-btn">
+  <div class="panel-head">
+    <div>
+      <h2>아담의 계보</h2>
+      <p class="panel-sub">겹치는 수명으로 본 하나님의 세계 관리 — 아담에서 아브라함까지</p>
+    </div>
+    <button class="panel-close" type="button" data-close aria-label="섹션 닫기">닫기</button>
+  </div>
+  <div class="panel-body">
+<p class="hint">성경의 계보는 단순한 이름 목록이 아닙니다. 수백 년씩 겹치는 수명 덕분에 아담은 노아의 아버지 라멕을 보았고, 노아는 아브람의 출생까지 보았습니다. 아래 표는 로컬 성경 데이터(KJV·개역개정, 마소라 수치)만으로 계산한 결과입니다.</p>
+<h3>계산 기준과 가정</h3>
+<div class="table-scroll genealogy-table"><table><thead><tr><th>항목</th><th>기준</th></tr></thead><tbody><tr><td>AM 기준</td><td>AM 0 = 창조 연도. 이 기준에서 홍수는 AM 1,656, 노아 사망은 AM 2,006.</td></tr><tr><td>본문 수치</td><td>KJV·KOR 모두 마소라 계열 수치. LXX·사마리아 오경의 다른 수치는 계산에 사용하지 않음.</td></tr><tr><td>자녀 출생 AM</td><td>아버지 출생 AM + 아버지가 그 자녀를 낳은 나이</td></tr><tr><td>조상 사망 AM</td><td>조상 출생 AM + 조상의 총 향년</td></tr><tr><td>후손이 본 나이</td><td>조상 사망 AM − 후손 출생 AM</td></tr><tr><td>본 세대 수</td><td>조상 자신은 세지 않고, 사망 전에 태어난 직계 후손 이름 세대만 셈.</td></tr><tr><td>에녹</td><td>창 5:23-24의 ‘하나님이 데려가심’을 사망/데려감 시점으로 표시.</td></tr></tbody></table></div>
+<h3>창세기 5 — 아담에서 노아까지 직계 출생 연표</h3>
+<div class="table-scroll genealogy-table"><table><thead><tr><th>후손</th><th>아버지</th><th>아버지가 낳은 나이</th><th>출생 AM</th><th>누적 계산</th><th>근거 절</th></tr></thead><tbody><tr><td>아담</td><td>—</td><td>—</td><td>0</td><td>창조 기준점</td><td>창 1:1; 5:1-2</td></tr><tr><td>셋</td><td>아담</td><td>130</td><td>130</td><td>0 + 130</td><td>창 5:3</td></tr><tr><td>에노스</td><td>셋</td><td>105</td><td>235</td><td>130 + 105</td><td>창 5:6</td></tr><tr><td>게난</td><td>에노스</td><td>90</td><td>325</td><td>235 + 90</td><td>창 5:9</td></tr><tr><td>마할랄렐</td><td>게난</td><td>70</td><td>395</td><td>325 + 70</td><td>창 5:12</td></tr><tr><td>야렛</td><td>마할랄렐</td><td>65</td><td>460</td><td>395 + 65</td><td>창 5:15</td></tr><tr><td>에녹</td><td>야렛</td><td>162</td><td>622</td><td>460 + 162</td><td>창 5:18</td></tr><tr><td>므두셀라</td><td>에녹</td><td>65</td><td>687</td><td>622 + 65</td><td>창 5:21</td></tr><tr><td>라멕</td><td>므두셀라</td><td>187</td><td>874</td><td>687 + 187</td><td>창 5:25</td></tr><tr><td>노아</td><td>라멕</td><td>182</td><td>1,056</td><td>874 + 182</td><td>창 5:28-29</td></tr></tbody></table></div>
+<ul class="notes">
+<li>교차검증: 130 + 105 + 90 + 70 + 65 + 162 + 65 + 187 + 182 = 1,056. 노아가 600세 때 홍수이므로 1,056 + 600 = 1,656(창 7:6).</li>
+</ul>
+<h3>각 조상이 실제로 본 후손 세대</h3>
+<p>조상 사망 전에 태어난 가장 먼 직계 후손과, 그 후손이 조상 사망 때 나이를 표로 정리했습니다.</p>
+<div class="table-scroll genealogy-table"><table><thead><tr><th>조상</th><th>출생 AM</th><th>향년</th><th>사망/데려감 AM</th><th>본 세대 수</th><th>가장 먼 후손</th><th>후손 출생 AM</th><th>사망 시 후손 나이</th><th>계산</th><th>근거 절</th></tr></thead><tbody><tr><td>아담</td><td>0</td><td>930</td><td>930</td><td>8</td><td>라멕</td><td>874</td><td>56세</td><td>930 − 874</td><td>창 5:3-5, 5:25</td></tr><tr><td>셋</td><td>130</td><td>912</td><td>1,042</td><td>7</td><td>라멕</td><td>874</td><td>168세</td><td>1,042 − 874</td><td>창 5:6-8, 5:25</td></tr><tr><td>에노스</td><td>235</td><td>905</td><td>1,140</td><td>7</td><td>노아</td><td>1,056</td><td>84세</td><td>1,140 − 1,056</td><td>창 5:9-11, 5:28-29</td></tr><tr><td>게난</td><td>325</td><td>910</td><td>1,235</td><td>6</td><td>노아</td><td>1,056</td><td>179세</td><td>1,235 − 1,056</td><td>창 5:12-14, 5:28-29</td></tr><tr><td>마할랄렐</td><td>395</td><td>895</td><td>1,290</td><td>5</td><td>노아</td><td>1,056</td><td>234세</td><td>1,290 − 1,056</td><td>창 5:15-17, 5:28-29</td></tr><tr><td>야렛</td><td>460</td><td>962</td><td>1,422</td><td>4</td><td>노아</td><td>1,056</td><td>366세</td><td>1,422 − 1,056</td><td>창 5:18-20, 5:28-29</td></tr><tr><td>에녹</td><td>622</td><td>365</td><td>987</td><td>2</td><td>라멕</td><td>874</td><td>113세</td><td>987 − 874</td><td>창 5:21-24</td></tr><tr><td>므두셀라</td><td>687</td><td>969</td><td>1,656</td><td>2</td><td>노아</td><td>1,056</td><td>600세</td><td>1,656 − 1,056</td><td>창 5:25-27; 창 7:6</td></tr><tr><td>라멕</td><td>874</td><td>777</td><td>1,651</td><td>1</td><td>노아</td><td>1,056</td><td>595세</td><td>1,651 − 1,056</td><td>창 5:28-31</td></tr></tbody></table></div>
+<ul class="notes">
+<li>므두셀라의 사망 AM 1,656은 홍수 연도와 같습니다. 본문이 월/일을 주지 않으므로 연도 단위로만 ‘노아 600세 때’라고 말할 수 있습니다.</li>
+</ul>
+<h3>아담에 대한 명시적 답</h3>
+<div class="table-scroll genealogy-table"><table><thead><tr><th>질문</th><th>답</th><th>근거와 계산</th></tr></thead><tbody><tr><td>아담은 라멕(노아의 아버지)을 보았나?</td><td>예</td><td>라멕 출생 AM 874(창 5:25), 아담 사망 AM 930(창 5:5). 라멕은 아담 사망 때 56세.</td></tr><tr><td>아담은 노아를 보았나?</td><td>아니오</td><td>노아 출생 AM 1,056(창 5:28-29), 아담 사망 AM 930. 노아는 아담 사망 126년 후에 태어남.</td></tr><tr><td>아담이 본 가장 먼 세대</td><td>라멕(8세대)</td><td>셋 → 에노스 → 게난 → 마할랄렐 → 야렛 → 에녹 → 므두셀라 → 라멕</td></tr></tbody></table></div>
+<h3>아담의 세 아들 — 가인·아벨·셋</h3>
+<p>아담의 세 아들 중 계산 가능한 연대 정보는 셋 계보뿐입니다. 가인과 아벨에 대해서는 본문이 나이와 향년을 주지 않습니다.</p>
+<div class="table-scroll genealogy-table"><table><thead><tr><th>아들</th><th>본문 근거</th><th>후손/계보</th><th>연대 계산</th><th>조상 사망 때 후손 나이</th></tr></thead><tbody><tr><td>가인</td><td>창 4:1, 17-24</td><td>가인 → 에녹 → 이랏 → 므후야엘 → 므드사엘 → 라멕 → 야발/유발/두발가인/나아마</td><td>불가 — 출생·낳은 나이·향년 미기재</td><td>계산 불가</td></tr><tr><td>아벨</td><td>창 4:2, 8, 10, 25</td><td>명시된 후손 없음. 셋이 ‘다른 씨’로 주어짐(창 4:25)</td><td>불가 — 출생·사망·향년 미기재</td><td>해당 없음</td></tr><tr><td>셋</td><td>창 4:25; 5:3-8</td><td>셋 → 에노스 → 게난 → 마할랄렐 → 야렛 → 에녹 → 므두셀라 → 라멕</td><td>출생 AM 130, 사망 AM 1,042</td><td>라멕 168세(1,042 − 874), 7세대</td></tr></tbody></table></div>
+<p class="table-caption">가인의 계보(창 4:17-24) — 연대 숫자는 제공되지 않음</p>
+<div class="table-scroll genealogy-table"><table><thead><tr><th>세대</th><th>인물</th><th>본문 내용</th><th>근거 절</th></tr></thead><tbody><tr><td>1</td><td>가인</td><td>아담과 하와의 아들</td><td>창 4:1</td></tr><tr><td>2</td><td>에녹</td><td>가인이 성을 쌓고 아들 이름으로 이름함</td><td>창 4:17</td></tr><tr><td>3</td><td>이랏</td><td>에녹의 아들</td><td>창 4:18</td></tr><tr><td>4</td><td>므후야엘</td><td>이랏의 아들</td><td>창 4:18</td></tr><tr><td>5</td><td>므드사엘</td><td>므후야엘의 아들</td><td>창 4:18</td></tr><tr><td>6</td><td>라멕</td><td>두 아내 아다·씰라를 맞이함</td><td>창 4:18-19</td></tr><tr><td>7</td><td>야발</td><td>장막에 거주하며 가축을 치는 자의 조상</td><td>창 4:20</td></tr><tr><td>7</td><td>유발</td><td>수금과 퉁소를 잡는 자의 조상</td><td>창 4:21</td></tr><tr><td>7</td><td>두발가인</td><td>구리와 쇠로 기구를 만드는 자</td><td>창 4:22</td></tr><tr><td>7</td><td>나아마</td><td>두발가인의 누이</td><td>창 4:22</td></tr></tbody></table></div>
+<ul class="notes">
+<li>창 4장의 에녹·라멕은 창 5장의 에녹·라멕과 다른 인물입니다. 창 5장의 라멕이 노아의 아버지입니다.</li>
+<li>가인·아벨의 당시 연대를 창 5장 숫자로 억지 환산할 수 없으므로, ‘알 수 없음’을 명시했습니다.</li>
+</ul>
+<h3>노아 → 아브람 — 계산 사슬</h3>
+<div class="table-scroll genealogy-table"><table><thead><tr><th>단계</th><th>계산</th><th>결과 AM</th><th>근거 절</th></tr></thead><tbody><tr><td>노아 출생</td><td>130+105+90+70+65+162+65+187+182</td><td>1,056</td><td>창 5:3-29</td></tr><tr><td>셈 출생</td><td>1,056 + 500</td><td>1,556</td><td>창 5:32</td></tr><tr><td>홍수</td><td>1,056 + 600</td><td>1,656</td><td>창 7:6</td></tr><tr><td>아르박삿 출생</td><td>1,656 + 2</td><td>1,658</td><td>창 11:10</td></tr><tr><td>셀라 출생</td><td>1,658 + 35</td><td>1,693</td><td>창 11:12</td></tr><tr><td>에벨 출생</td><td>1,693 + 30</td><td>1,723</td><td>창 11:14</td></tr><tr><td>벨렉 출생</td><td>1,723 + 34</td><td>1,757</td><td>창 11:16</td></tr><tr><td>르우 출생</td><td>1,757 + 30</td><td>1,787</td><td>창 11:18</td></tr><tr><td>스룩 출생</td><td>1,787 + 32</td><td>1,819</td><td>창 11:20</td></tr><tr><td>나홀 출생</td><td>1,819 + 30</td><td>1,849</td><td>창 11:22</td></tr><tr><td>데라 출생</td><td>1,849 + 29</td><td>1,878</td><td>창 11:24</td></tr><tr><td>아브람 출생</td><td>1,878 + 70</td><td>1,948</td><td>창 11:26</td></tr><tr><td>노아 사망</td><td>1,656 + 350 = 1,056 + 950</td><td>2,006</td><td>창 9:28-29</td></tr></tbody></table></div>
+<ul class="notes">
+<li>아르박삿에서 아브람까지: 35 + 30 + 34 + 30 + 32 + 30 + 29 + 70 = 290. 1,658 + 290 = 1,948.</li>
+<li>창 11:10에는 ‘셈이 100세에 아르박삿을 낳았고, 홍수 후 2년’이라고 기록되어 있습니다. 위 가정을 모두 쓰면 셈은 아르박삿 출생 때 102세가 됩니다. KJV와 KOR는 이 점에서 같으며, 번역 차이가 아니라 본문 내부 연대 긴장입니다.</li>
+</ul>
+<h3>노아가 각 후손 출생 때 본 나이</h3>
+<div class="table-scroll genealogy-table"><table><thead><tr><th>후손</th><th>아버지</th><th>아버지가 낳은 나이</th><th>출생 AM</th><th>노아의 나이</th><th>근거 절</th></tr></thead><tbody><tr><td>셈</td><td>노아</td><td>500</td><td>1,556</td><td>500세</td><td>창 5:32</td></tr><tr><td>아르박삿</td><td>셈</td><td>100</td><td>1,658</td><td>602세</td><td>창 11:10</td></tr><tr><td>셀라</td><td>아르박삿</td><td>35</td><td>1,693</td><td>637세</td><td>창 11:12</td></tr><tr><td>에벨</td><td>셀라</td><td>30</td><td>1,723</td><td>667세</td><td>창 11:14</td></tr><tr><td>벨렉</td><td>에벨</td><td>34</td><td>1,757</td><td>701세</td><td>창 11:16</td></tr><tr><td>르우</td><td>벨렉</td><td>30</td><td>1,787</td><td>731세</td><td>창 11:18</td></tr><tr><td>스룩</td><td>르우</td><td>32</td><td>1,819</td><td>763세</td><td>창 11:20</td></tr><tr><td>나홀</td><td>스룩</td><td>30</td><td>1,849</td><td>793세</td><td>창 11:22</td></tr><tr><td>데라</td><td>나홀</td><td>29</td><td>1,878</td><td>822세</td><td>창 11:24</td></tr><tr><td>아브람</td><td>데라</td><td>70</td><td>1,948</td><td>892세</td><td>창 11:26</td></tr></tbody></table></div>
+<h3>노아는 아브람의 출생을 보았는가?</h3>
+<div class="table-scroll genealogy-table"><table><thead><tr><th>질문</th><th>답</th><th>근거와 계산</th></tr></thead><tbody><tr><td>노아는 아브람이 태어날 때 살아 있었나?</td><td>예</td><td>아브람 출생 AM 1,948, 노아 사망 AM 2,006. 노아는 아브람 출생 때 892세였고 58년 더 살았음.</td></tr><tr><td>노아가 본 가장 먼 세대</td><td>아브람(10세대)</td><td>셈 → 아르박삿 → 셀라 → 에벨 → 벨렉 → 르우 → 스룩 → 나홀 → 데라 → 아브람</td></tr><tr><td>아브람이 노아 사망 때 본 나이</td><td>58세</td><td>2,006 − 1,948 = 58</td></tr></tbody></table></div>
+<h3>셈의 사망과 아브람의 생존 비교</h3>
+<p>창 11:11은 ‘아르박삿을 낳은 후 500년’이라고 말합니다. 아브람의 사망은 창 25:7의 175세를 사용했습니다.</p>
+<div class="table-scroll genealogy-table"><table><thead><tr><th>해석</th><th>셈 사망 AM</th><th>아브람과의 연도 차이</th><th>아브람 실제 사망 AM</th><th>셈이 더 산 기간</th><th>비고</th></tr></thead><tbody><tr><td>주 계산: 아르박삿 1,658 + 500</td><td>2,158</td><td>210세</td><td>2,123</td><td>35년</td><td>‘홍수 후 2년’과 ‘낳은 후 500년’을 모두 유지</td></tr><tr><td>대안: 셈 1,556 + 600</td><td>2,156</td><td>208세</td><td>2,123</td><td>33년</td><td>‘셈이 100세’를 엄격히 유지할 때</td></tr></tbody></table></div>
+<ul class="notes">
+<li>‘아브람 210세’는 연도 차이이지 실제 도달 나이가 아닙니다. 아브람은 175세로 사망했습니다.</li>
+</ul>
+<h3>KJV ↔ KOR 수치 교차검증</h3>
+<p>관련 구절의 숫자를 대조한 결과, 번역 간 수치 불일치는 없었습니다. 차이는 이름 표기(Enos/에노스, Cainan/게난 등)뿐입니다.</p>
+<div class="table-scroll genealogy-table"><table><thead><tr><th>구절</th><th>KJV</th><th>KOR(개역개정)</th><th>결과</th></tr></thead><tbody><tr><td>창 5:3-5</td><td>130 / 800 / 930</td><td>백삼십 / 팔백 / 구백삼십</td><td>일치</td></tr><tr><td>창 5:6-8</td><td>105 / 807 / 912</td><td>백오 / 팔백칠 / 구백십이</td><td>일치</td></tr><tr><td>창 5:9-11</td><td>90 / 815 / 905</td><td>구십 / 팔백십오 / 구백오</td><td>일치</td></tr><tr><td>창 5:12-14</td><td>70 / 840 / 910</td><td>칠십 / 팔백사십 / 구백십</td><td>일치</td></tr><tr><td>창 5:15-17</td><td>65 / 830 / 895</td><td>육십오 / 팔백삼십 / 팔백구십오</td><td>일치</td></tr><tr><td>창 5:18-20</td><td>162 / 800 / 962</td><td>백육십이 / 팔백 / 구백육십이</td><td>일치</td></tr><tr><td>창 5:21-24</td><td>65 / 300 / 365</td><td>육십오 / 삼백 / 삼백육십오</td><td>일치</td></tr><tr><td>창 5:25-27</td><td>187 / 782 / 969</td><td>백팔십칠 / 칠백팔십이 / 구백육십구</td><td>일치</td></tr><tr><td>창 5:28-31</td><td>182 / 595 / 777</td><td>백팔십이 / 오백구십오 / 칠백칠십칠</td><td>일치</td></tr><tr><td>창 5:32; 7:6; 9:28-29</td><td>500 / 600 / 350 / 950</td><td>오백 / 육백 / 삼백오십 / 구백오십</td><td>일치</td></tr><tr><td>창 11:10-26; 25:7</td><td>100 / 2 / 500 / 35 / 30 / 34 / 30 / 32 / 30 / 29 / 70 / 175</td><td>백 / 이 / 오백 / 삼십오 / 삼십 / 삼십사 / 삼십 / 삼십이 / 삼십 / 이십구 / 칠십 / 백칠십오</td><td>일치</td></tr></tbody></table></div>
+<h3>최종 요약</h3>
+<div class="table-scroll genealogy-table"><table><thead><tr><th>질문</th><th>답</th></tr></thead><tbody><tr><td>아담은 라멕을 보았나?</td><td>예. 라멕 출생 AM 874, 아담 사망 AM 930 → 라멕 56세.</td></tr><tr><td>아담은 노아를 보았나?</td><td>아니오. 노아 출생 AM 1,056은 아담 사망 AM 930보다 126년 뒤.</td></tr><tr><td>노아가 본 가장 먼 세대</td><td>아브람(노아 기준 10세대). 아브람은 노아 사망 때 58세.</td></tr><tr><td>아브람 출생 AM</td><td>1,948 = 1,656(홍수) + 2(아르박삿) + 290(아르박삿→아브람)</td></tr><tr><td>노아 사망 AM</td><td>2,006 = 1,656 + 350 = 1,056 + 950</td></tr><tr><td>아브람이 노아 사망 때 본 나이</td><td>58세</td></tr><tr><td>셈 사망 AM(주 계산)</td><td>2,158 = 아르박삿 1,658 + 500</td></tr><tr><td>셈이 아브람보다 오래 살았나?</td><td>예. 주 계산에서 35년, 대안 계산에서도 33년 더 살았음.</td></tr><tr><td>KJV/KOR 수치 차이</td><td>없음. LXX·사마리아 오경은 수치가 달라 계산에 사용하지 않음.</td></tr></tbody></table></div>
+  </div>
+</section>
+
+  <footer class="page-foot">자료 원본: 0-bible.xlsx · 생성 2026-12-01</footer>
+</div>
+
+<div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="이미지 확대 보기">
+  <div class="lb-bar">
+    <div class="lb-title" id="lbTitle"></div>
+    <div class="lb-tools">
+      <button type="button" id="lbOut" aria-label="축소">−</button>
+      <span class="lb-zoom" id="lbZoom">100%</span>
+      <button type="button" id="lbIn" aria-label="확대">+</button>
+      <button type="button" id="lbReset">원본</button>
+      <button type="button" id="lbClose" aria-label="닫기">닫기</button>
+    </div>
+  </div>
+  <div class="lb-stage"><img id="lbImg" alt=""></div>
+</div>
+
+<script>
+(function () {
+  const buttons = Array.from(document.querySelectorAll('.acc-btn'));
+  const panels = Array.from(document.querySelectorAll('.acc-panel'));
+
+  function closeAll() {
+    panels.forEach(p => { p.hidden = true; });
+    buttons.forEach(b => b.setAttribute('aria-expanded', 'false'));
+  }
+
+  function openPanel(btn) {
+    const panel = document.getElementById(btn.dataset.target);
+    if (!panel) return;
+    const wasOpen = !panel.hidden;
+    closeAll();
+    if (!wasOpen) {
+      panel.hidden = false;
+      btn.setAttribute('aria-expanded', 'true');
+      if (location.hash !== '#' + panel.id) history.replaceState(null, '', '#' + panel.id);
+    } else {
+      history.replaceState(null, '', location.pathname + location.search);
+    }
+  }
+
+  buttons.forEach(btn => btn.addEventListener('click', () => openPanel(btn)));
+  document.querySelectorAll('[data-close]').forEach(btn => btn.addEventListener('click', closeAll));
+
+  const initial = location.hash && document.getElementById(location.hash.slice(1));
+  if (initial && initial.classList.contains('acc-panel')) {
+    initial.hidden = false;
+    const btn = document.querySelector('.acc-btn[data-target="' + initial.id + '"]');
+    if (btn) btn.setAttribute('aria-expanded', 'true');
+  }
+
+  // Image lightbox with zoom
+  const box = document.getElementById('lightbox');
+  const img = document.getElementById('lbImg');
+  const title = document.getElementById('lbTitle');
+  const zoomLabel = document.getElementById('lbZoom');
+  let zoom = 1;
+  function setZoom(next) {
+    zoom = Math.min(3, Math.max(0.5, Math.round(next * 10) / 10));
+    img.style.setProperty('--zoom', zoom);
+    zoomLabel.textContent = Math.round(zoom * 100) + '%';
+  }
+  function closeBox() { box.hidden = true; img.removeAttribute('src'); }
+  document.addEventListener('click', e => {
+    const trigger = e.target.closest('[data-zoom-src]');
+    if (!trigger) return;
+    title.textContent = trigger.dataset.zoomTitle || '';
+    img.src = trigger.dataset.zoomSrc;
+    img.alt = trigger.dataset.zoomTitle || '';
+    setZoom(1);
+    box.hidden = false;
+  });
+  document.getElementById('lbClose').addEventListener('click', closeBox);
+  box.addEventListener('click', e => { if (e.target === box || e.target.classList.contains('lb-stage')) closeBox(); });
+  document.getElementById('lbIn').addEventListener('click', () => setZoom(zoom + 0.2));
+  document.getElementById('lbOut').addEventListener('click', () => setZoom(zoom - 0.2));
+  document.getElementById('lbReset').addEventListener('click', () => setZoom(1));
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && !box.hidden) closeBox();
+  });
+})();
+</script>
+</body>
+</html>

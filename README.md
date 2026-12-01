@@ -34,6 +34,16 @@ python -m http.server 8765 --bind 0.0.0.0
 GitHub Pages(`main` 브랜치 root)로 배포되어 있습니다. PC·휴대폰 어디서든 위 주소로 바로 열 수 있습니다.
 `main` 브랜치에 push하면 1~2분 내 자동으로 반영됩니다.
 
+### 역사 · 연대 자료 페이지
+`history.html`은 `0-bible.xlsx`의 시트를 한 페이지에 정리한 아코디언 자료입니다.
+로컬에서는 `http://127.0.0.1:8765/history.html`, 온라인에서는
+**https://krgpt.github.io/bible/history.html** 로 열 수 있습니다.
+
+- 버튼 6개: 역사 시간 정리 / 남유다-북이스라엘의 역사 / 이방 나라들의 통치자들 /
+  1-2-3차 포로귀환 역사 / 바울선교여행 / 아담의 계보
+- 이미지는 클릭하면 확대·축소할 수 있습니다.
+- 재생성: `python build\write_genealogy_data.py` 후 `python build\generate_history_page.py`
+
 ### 정적 호스팅
 `bible-webapp` 폴더 전체를 GitHub Pages / Netlify / S3 등에 그대로 올리면 됩니다.
 서버사이드 처리가 없습니다. (Jekyll 처리 방지를 위해 `.nojekyll` 포함)

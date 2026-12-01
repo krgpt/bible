@@ -318,6 +318,8 @@ select:focus-visible, input:focus-visible, button:focus-visible {
   color: var(--ink-soft);
 }
 .foot .license { margin-left: auto; text-align: right; }
+.foot .history-link { color: var(--accent, #2563eb); text-decoration: none; border-bottom: 1px solid currentColor; }
+.foot .history-link:hover { text-decoration: none; opacity: .8; }
 
 /* ---------------- panel ---------------- */
 .panel {
