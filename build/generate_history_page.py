@@ -536,8 +536,17 @@ body {
   overflow-x: clip;
 }
 .wrap { width: min(1180px, calc(100% - 32px)); margin: 0 auto; padding: 28px 0 80px; }
-header.page-head { margin-bottom: 22px; }
+header.page-head { margin-bottom: 22px; padding-right: 56px; }
 header.page-head h1 { margin: 0 0 6px; font-size: clamp(1.6rem, 4vw, 2.4rem); letter-spacing: -.02em; }
+.win-close {
+  position: fixed; top: 14px; right: 14px; z-index: 30;
+  width: 42px; height: 42px; border-radius: 50%;
+  display: grid; place-items: center;
+  border: 1px solid var(--line); background: var(--panel); color: var(--ink);
+  font-size: 1.3rem; line-height: 1; cursor: pointer; box-shadow: var(--shadow);
+}
+.win-close:hover { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
+.win-close:focus-visible { outline: 3px solid #93c5fd; outline-offset: 2px; }
 header.page-head p { margin: 0; color: var(--muted); }
 .acc-list { display: grid; gap: 12px; }
 .acc-btn {
@@ -649,6 +658,8 @@ header.page-head p { margin: 0; color: var(--muted); }
 footer.page-foot { margin-top: 34px; text-align: center; color: var(--muted); font-size: .85rem; }
 @media (max-width: 640px) {
   .wrap { width: min(100% - 20px, 1180px); padding-top: 18px; }
+  header.page-head { padding-right: 48px; }
+  .win-close { top: 10px; right: 10px; width: 38px; height: 38px; }
   .acc-btn { padding: 14px 14px; font-size: 1rem; }
   .acc-btn .num { width: 30px; height: 30px; }
   .panel-head { padding: 16px 16px 12px; }
@@ -724,6 +735,22 @@ JS = """
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape' && !box.hidden) closeBox();
   });
+
+  // 새 창으로 열린 경우 X 버튼으로 창을 닫고, 직접 열린 경우 성경 읽기 페이지로 돌아감
+  const winClose = document.getElementById('winClose');
+  if (winClose) {
+    winClose.addEventListener('click', () => {
+      if (window.opener && !window.opener.closed) {
+        try { window.opener.focus(); } catch (e) {}
+        window.close();
+        setTimeout(() => {
+          if (!window.closed) location.href = 'index.html';
+        }, 250);
+      } else {
+        location.href = 'index.html';
+      }
+    });
+  }
 })();
 """
 
@@ -768,6 +795,7 @@ def build_html() -> str:
 <style>{CSS}</style>
 </head>
 <body>
+<button class="win-close" id="winClose" type="button" title="창 닫기" aria-label="창 닫기">✕</button>
 <div class="wrap">
   <header class="page-head">
     <h1>성경 역사 · 연대 자료 모음</h1>

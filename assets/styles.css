@@ -70,7 +70,8 @@ button, select, input { font: inherit; color: inherit; }
   white-space: nowrap;
 }
 
-.trs { display: flex; gap: 6px; flex: 1; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+.topbar-mid { display: flex; align-items: center; gap: 6px; flex: 1; min-width: 0; }
+.trs { display: flex; gap: 6px; flex: 0 1 auto; min-width: 0; overflow-x: auto; scrollbar-width: none; }
 .trs::-webkit-scrollbar { display: none; }
 
 .chip {
@@ -91,6 +92,8 @@ button, select, input { font: inherit; color: inherit; }
   background: var(--accent); border-color: var(--accent);
   color: var(--accent-ink);
 }
+.history-chip { flex: 0 0 auto; border-color: var(--accent); color: var(--accent); }
+.history-chip:hover { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
 
 .topactions { display: flex; align-items: center; gap: 8px; }
 
@@ -318,8 +321,6 @@ select:focus-visible, input:focus-visible, button:focus-visible {
   color: var(--ink-soft);
 }
 .foot .license { margin-left: auto; text-align: right; }
-.foot .history-link { color: var(--accent, #2563eb); text-decoration: none; border-bottom: 1px solid currentColor; }
-.foot .history-link:hover { text-decoration: none; opacity: .8; }
 
 /* ---------------- panel ---------------- */
 .panel {

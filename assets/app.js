@@ -64,6 +64,7 @@
   var $ = function (sel, root) { return (root || document).querySelector(sel); };
   var reader = $('#reader');
   var trToggles = $('#trToggles');
+  var historyBtn = $('#historyBtn');
   var bookSel = $('#bookSel');
   var chapSel = $('#chapSel');
   var verseSel = $('#verseSel');
@@ -242,6 +243,14 @@
     fillBookSelect(sBook);
     refresh();
   });
+
+  if (historyBtn) {
+    historyBtn.addEventListener('click', function () {
+      var url = new URL('history.html', location.href).href;
+      var win = window.open(url, 'bible_history');
+      if (!win) location.href = url;  // 팝업이 막힌 경우 같은 탭에서 열기
+    });
+  }
 
   /* ---------------- 선택 박스 ---------------- */
   function fillBookSelect(sel) {
