@@ -16,6 +16,7 @@
   <div class="topbar-mid">
     <div class="trs" id="trToggles" role="group" aria-label="역본 선택"></div>
     <button id="historyBtn" class="chip history-chip" type="button" title="역사·연대 자료를 새 창에서 열기">역사·연대</button>
+    <button id="summaryBtn" class="chip summary-chip" type="button" title="현재 성경 요약 보기" aria-haspopup="dialog">요약</button>
   </div>
 
   <div class="topactions">
@@ -24,6 +25,11 @@
     <button id="searchBtn" class="btn primary" aria-haspopup="dialog">검색</button>
   </div>
 </header>
+
+<!-- 모바일에서는 상단 우측 자리가 부족하므로 한 줄을 더 만든다 -->
+<div class="summary-row" id="summaryRow">
+  <button id="summaryBtnM" class="chip summary-chip" type="button" title="현재 성경 요약 보기" aria-haspopup="dialog">요약</button>
+</div>
 
 <nav class="refbar" aria-label="본문 위치">
   <select id="bookSel" aria-label="성경(책)"></select>
@@ -121,6 +127,19 @@
     </section>
   </div>
 </aside>
+
+<!-- 성경 요약 패널 -->
+<aside id="sumPanel" class="panel sum-panel" hidden role="dialog" aria-modal="false" aria-labelledby="sumTitle">
+  <div class="panel-head">
+    <h2 id="sumTitle">성경 요약</h2>
+    <button id="sumClose" class="icon-btn close" aria-label="요약 닫기" title="닫기">✕</button>
+  </div>
+  <div class="panel-body">
+    <div id="sumSub" class="sum-sub muted"></div>
+    <div id="sumBody" class="sum-body"><div class="loading">요약을 불러오는 중…</div></div>
+  </div>
+</aside>
+<div id="sumScrim" class="scrim" hidden></div>
 
 <div id="scrim" class="scrim" hidden></div>
 <div id="toast" class="toast" hidden role="status"></div>

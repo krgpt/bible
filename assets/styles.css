@@ -16,6 +16,7 @@
   --shadow: 0 10px 30px rgba(60, 45, 30, .13);
   --radius: 14px;
   --topbar-h: 56px;
+  --summary-row-h: 42px;
   --refbar-h: 52px;
   --num-w: 2.9rem;
   --serif: "Noto Serif KR", "Nanum Myeongjo", "Source Serif Pro", Georgia, "Times New Roman", serif;
@@ -94,6 +95,10 @@ button, select, input { font: inherit; color: inherit; }
 }
 .history-chip { flex: 0 0 auto; border-color: var(--accent); color: var(--accent); }
 .history-chip:hover { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+
+.summary-chip { flex: 0 0 auto; border-color: var(--line); }
+.summary-chip:hover { border-color: var(--accent); color: var(--accent); }
+.summary-row { display: none; }
 
 .topactions { display: flex; align-items: center; gap: 8px; }
 
@@ -359,6 +364,65 @@ select:focus-visible, input:focus-visible, button:focus-visible {
   -webkit-overflow-scrolling: touch;
 }
 
+/* ---------------- 성경 요약 패널 ---------------- */
+.sum-panel { width: min(620px, 100vw); }
+.sum-sub {
+  margin: 0 0 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+  line-height: 1.5;
+}
+.sum-body {
+  font-size: .92rem;
+  line-height: 1.78;
+  overflow-wrap: anywhere;
+}
+.sum-body .sum-h {
+  font-family: var(--serif);
+  font-size: 1.02rem;
+  line-height: 1.45;
+  margin: 1.55em 0 .55em;
+  padding-left: 10px;
+  border-left: 3px solid var(--accent);
+  color: var(--ink);
+}
+.sum-body .sum-h:first-child { margin-top: 0; }
+.sum-body .sum-p { margin: 0 0 .66em; }
+.sum-body .sum-bullet { padding-left: .1em; }
+.sum-body .sum-kv {
+  background: var(--bg-soft);
+  border-radius: 8px;
+  padding: 7px 10px;
+}
+.sum-body .sum-item {
+  padding-left: 1.2em;
+  text-indent: -1.2em;
+}
+.sum-table-wrap {
+  margin: 14px 0 18px;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  -webkit-overflow-scrolling: touch;
+}
+.sum-table {
+  width: 100%;
+  min-width: 460px;
+  border-collapse: collapse;
+  font-size: .82rem;
+  line-height: 1.55;
+}
+.sum-table td {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+.sum-table tr:last-child td { border-bottom: 0; }
+.sum-table tr:first-child td {
+  background: var(--bg-soft);
+  font-weight: 700;
+}
+
 .scrim {
   position: fixed; inset: 0;
   background: rgba(20, 14, 8, .34);
@@ -613,7 +677,22 @@ mark { background: var(--mark); color: inherit; border-radius: 3px; padding: 0 1
 
   .topbar { padding: 0 12px; gap: 10px; }
   .brand { font-size: .98rem; }
-  .refbar { padding: 7px 12px; gap: 6px; }
+  #summaryBtn { display: none; }
+  .summary-row {
+    position: sticky;
+    top: var(--topbar-h);
+    z-index: 39;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    height: var(--summary-row-h);
+    padding: 5px 12px;
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .summary-row .summary-chip { padding: 5px 13px; }
+  .refbar { top: calc(var(--topbar-h) + var(--summary-row-h)); padding: 7px 12px; gap: 6px; }
   #bookSel { max-width: 40vw; }
   .navbtns { margin-left: 0; }
   #copyChapter { display: none; }
@@ -699,6 +778,6 @@ mark { background: var(--mark); color: inherit; border-radius: 3px; padding: 0 1
 
 /* 인쇄 */
 @media print {
-  .topbar, .refbar, .panel, .scrim, .fab, .copybtn, .foot { display: none !important; }
+  .topbar, .summary-row, .refbar, .panel, .scrim, .fab, .copybtn, .foot { display: none !important; }
   body { background: #fff; color: #000; }
 }

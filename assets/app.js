@@ -21,6 +21,7 @@
   TRS.forEach(function (t) { TR_LABEL[t.id] = t.label; });
 
   var PAGE = 200;                          // 검색 결과 한 번에 표시할 개수
+  var summarySeq = 0;                      // 요약 렌더 순서(늦게 도착한 응답 무시)
 
   /* ---------------- 상태 ---------------- */
   var store = {
@@ -45,6 +46,8 @@
     pending: {},         // id -> Promise
     indexCache: {},      // id -> flat search array
     panelOpen: false,
+    summaryOpen: false,
+    summaryPending: null,
     result: null,        // {groups, shown, q1, q2, op, scope}
     preview: null,       // {b,c,v} 미리보기 위치
     theme: store.get('theme', 'auto')
@@ -65,6 +68,13 @@
   var reader = $('#reader');
   var trToggles = $('#trToggles');
   var historyBtn = $('#historyBtn');
+  var summaryBtn = $('#summaryBtn');
+  var summaryBtnM = $('#summaryBtnM');
+  var sumPanel = $('#sumPanel');
+  var sumScrim = $('#sumScrim');
+  var sumTitle = $('#sumTitle');
+  var sumSub = $('#sumSub');
+  var sumBody = $('#sumBody');
   var bookSel = $('#bookSel');
   var chapSel = $('#chapSel');
   var verseSel = $('#verseSel');
@@ -141,6 +151,17 @@
   function bookLabel(m) { return state.trs[0] === 'kor' ? m.ko : m.en; }
   function bookLabelBoth(m) { return m.ko + ' · ' + m.en; }
 
+  function syncSummaryButton() {
+    var m = bookMeta(state.book);
+    var label = m.ko + '요약';
+    [summaryBtn, summaryBtnM].forEach(function (btn) {
+      if (!btn) return;
+      btn.textContent = label;
+      btn.title = m.ko + ' 요약 보기';
+      btn.setAttribute('aria-label', m.ko + ' 요약 보기');
+    });
+  }
+
   function refLabel(b, c, v) {
     var m = bookMeta(b);
     return m.ko + ' ' + c + ':' + v;
@@ -188,6 +209,32 @@
       document.head.appendChild(s);
     });
     return state.pending[id];
+  }
+
+  function loadSummary() {
+    if (Array.isArray(window.MD_BIBLE.summary)) return Promise.resolve(window.MD_BIBLE.summary);
+    if (state.summaryPending) return state.summaryPending;
+
+    state.summaryPending = new Promise(function (resolve, reject) {
+      var s = document.createElement('script');
+      s.src = 'data/summary.js';
+      s.async = true;
+      s.onload = function () {
+        delete state.summaryPending;
+        var d = window.MD_BIBLE.summary;
+        if (!Array.isArray(d) || d.length !== BOOKS.length) {
+          reject(new Error('요약 데이터 형식 오류'));
+          return;
+        }
+        resolve(d);
+      };
+      s.onerror = function () {
+        delete state.summaryPending;
+        reject(new Error('요약 데이터를 불러오지 못했습니다'));
+      };
+      document.head.appendChild(s);
+    });
+    return state.summaryPending;
   }
 
   function bookData(tid, b) {
@@ -380,6 +427,7 @@
   function goto(b, c, v, flash) {
     b = clamp(b, 1, 66);
     c = clamp(c, 1, bookMeta(b).ch);
+    var prevBook = state.book;
     state.book = b;
     state.chapter = c;
     state.verse = v || null;
@@ -389,6 +437,8 @@
     bookSel.value = String(b);
     fillChapterSelect(chapSel, b, c);
     fillVerseSelect(verseSel, b, c, v || 1);
+    syncSummaryButton();
+    if (state.summaryOpen && prevBook !== b) renderSummary();
 
     renderReader();
 
@@ -438,9 +488,7 @@
 
   /* 네비게이션 이벤트 */
   bookSel.addEventListener('change', function () {
-    state.book = parseInt(this.value, 10);
-    state.chapter = 1;
-    goto(state.book, 1, null);
+    goto(parseInt(this.value, 10), 1, null);
   });
   chapSel.addEventListener('change', function () {
     goto(state.book, parseInt(this.value, 10), null);
@@ -495,8 +543,13 @@
   /* ---------------- 검색 패널 ---------------- */
   function isMobile() { return window.matchMedia('(max-width: 760px)').matches; }
 
+  function updateScrollLock() {
+    document.body.style.overflow = (isMobile() && (state.panelOpen || state.summaryOpen)) ? 'hidden' : '';
+  }
+
   function openPanel() {
     if (state.panelOpen) return;
+    if (state.summaryOpen) closeSummary();
     state.panelOpen = true;
     panel.hidden = false;
     if (isMobile()) { scrim.hidden = false; }
@@ -504,7 +557,7 @@
       panel.classList.add('open');
       if (isMobile()) scrim.classList.add('show');
     });
-    document.body.style.overflow = isMobile() ? 'hidden' : '';
+    updateScrollLock();
     try { history.pushState({ biblePanel: 1 }, ''); } catch (e) {}
 
     // 검색 범위 기본값 = 현재 읽는 역본
@@ -521,12 +574,80 @@
     state.panelOpen = false;
     panel.classList.remove('open');
     scrim.classList.remove('show');
-    document.body.style.overflow = '';
+    updateScrollLock();
     setTimeout(function () {
       panel.hidden = true;
       scrim.hidden = true;
+      updateScrollLock();
     }, 280);
   }
+
+  /* ---------------- 성경 요약 ---------------- */
+  function renderSummary() {
+    var b = state.book;
+    var m = bookMeta(b);
+    var seq = ++summarySeq;
+
+    sumTitle.textContent = m.ko + ' 요약';
+    sumSub.textContent = m.ko + ' (' + m.en + ') · ' + m.ch + '장 · 66권 중 ' + b + '번째';
+    if (!Array.isArray(window.MD_BIBLE.summary)) {
+      sumBody.innerHTML = '<div class="loading">요약을 불러오는 중…</div>';
+    }
+
+    loadSummary().then(function (list) {
+      if (seq !== summarySeq) return;
+      var item = list[b - 1];
+      if (!item || !item.html) {
+        sumBody.innerHTML = '<div class="loading">이 책의 요약이 없습니다.</div>';
+        return;
+      }
+      sumBody.innerHTML = item.html;
+      var body = sumPanel.querySelector('.panel-body');
+      if (body) body.scrollTop = 0;
+    }, function (err) {
+      if (seq !== summarySeq) return;
+      sumBody.innerHTML = '<div class="loading">' + esc(err.message) + '</div>';
+    });
+  }
+
+  function openSummary() {
+    if (state.panelOpen) closePanel();
+    if (state.summaryOpen) {
+      renderSummary();
+      return;
+    }
+    state.summaryOpen = true;
+    syncSummaryButton();
+    renderSummary();
+    sumPanel.hidden = false;
+    if (isMobile()) sumScrim.hidden = false;
+    requestAnimationFrame(function () {
+      sumPanel.classList.add('open');
+      if (isMobile()) sumScrim.classList.add('show');
+    });
+    updateScrollLock();
+  }
+
+  function closeSummary() {
+    if (!state.summaryOpen) return;
+    state.summaryOpen = false;
+    sumPanel.classList.remove('open');
+    sumScrim.classList.remove('show');
+    updateScrollLock();
+    setTimeout(function () {
+      if (!state.summaryOpen) {
+        sumPanel.hidden = true;
+        sumScrim.hidden = true;
+      }
+      updateScrollLock();
+    }, 280);
+  }
+
+  [summaryBtn, summaryBtnM].forEach(function (btn) {
+    if (btn) btn.addEventListener('click', openSummary);
+  });
+  $('#sumClose').addEventListener('click', closeSummary);
+  sumScrim.addEventListener('click', closeSummary);
 
   $('#searchBtn').addEventListener('click', openPanel);
   $('#fab').addEventListener('click', openPanel);
@@ -544,18 +665,19 @@
   });
 
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && state.panelOpen) {
-      closePanel();
+    if (e.key === 'Escape') {
+      if (state.panelOpen) closePanel();
+      if (state.summaryOpen) closeSummary();
     }
     // '/' 로 검색 열기 (입력 중이 아닐 때)
-    if (e.key === '/' && !state.panelOpen) {
+    if (e.key === '/' && !state.panelOpen && !state.summaryOpen) {
       var tag = (document.activeElement || {}).tagName;
       if (tag !== 'INPUT' && tag !== 'SELECT' && tag !== 'TEXTAREA') {
         e.preventDefault();
         openPanel();
       }
     }
-    if (!state.panelOpen && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) {
+    if (!state.panelOpen && !state.summaryOpen && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) {
       var tag2 = (document.activeElement || {}).tagName;
       if (tag2 === 'INPUT' || tag2 === 'SELECT' || tag2 === 'TEXTAREA') return;
       if (e.key === 'ArrowLeft') prevBtn.click();
@@ -1006,6 +1128,7 @@
   /* ---------------- 시작 ---------------- */
   renderChips();
   renderScope();
+  syncSummaryButton();
   fillBookSelect(bookSel);
   fillBookSelect(sBook);
   fillChapterSelect(sChap, state.book, 1);
