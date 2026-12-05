@@ -29,10 +29,18 @@ NUMBERED = re.compile(r"^\d+\.\s")
 BULLET = re.compile(r"^(?:▶\s*|📅|📌|🔹|•|▪|◦)")
 KEY_VALUE = re.compile(r"^[^:：]{1,24}[:：]\s")
 
+# DOCX에서 확인된 오타. 재생성할 때도 같은 오타가 남지 않도록 교정한다.
+TEXT_FIXES = (
+    ("유월절(6월절)", "유월절"),
+    ("6월절", "유월절"),
+)
+
 
 def clean_text(text: str) -> str:
     text = (text or "").replace("\u00a0", " ").strip()
     text = text.replace("**", "").replace("__", "")
+    for wrong, right in TEXT_FIXES:
+        text = text.replace(wrong, right)
     return text
 
 
